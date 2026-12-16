@@ -1,0 +1,46 @@
+[
+{
+"id": "2026020547",
+"away": "NYR",
+"home": "PHI",
+"start_utc": "2026-12-17T00:30:00Z",
+"away_goalie": "Dylan Garand",
+"away_status": "Unconfirmed",
+"home_goalie": "Joseph Woll",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-16T13:43Z"
+},
+{
+"id": "2026020548",
+"away": "NYI",
+"home": "COL",
+"start_utc": "2026-12-17T02:00:00Z",
+"away_goalie": "Semyon Varlamov",
+"away_status": "Unconfirmed",
+"home_goalie": "Scott Wedgewood",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-16T13:43Z"
+},
+{
+"id": "2026020549",
+"away": "VAN",
+"home": "ANA",
+"start_utc": "2026-12-17T02:00:00Z",
+"away_goalie": "Leevi Merilainen",
+"away_status": "Unconfirmed",
+"home_goalie": "Ville Husso",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-16T13:43Z"
+},
+{
+"id": "2026020550",
+"away": "SJS",
+"home": "VGK",
+"start_utc": "2026-12-17T03:00:00Z",
+"away_goalie": "Yaroslav Askarov",
+"away_status": "Unconfirmed",
+"home_goalie": "Carter Hart",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-16T13:43Z"
+}
+]

@@ -1,0 +1,134 @@
+[
+{
+"id": "2026020464",
+"away": "DET",
+"home": "BOS",
+"start_utc": "2026-12-05T18:00:00Z",
+"away_goalie": "John Gibson",
+"away_status": "Confirmed",
+"home_goalie": "Jeremy Swayman",
+"home_status": "Confirmed",
+"goalie_read_utc": "2026-12-05T13:45Z"
+},
+{
+"id": "2026020465",
+"away": "FLA",
+"home": "MTL",
+"start_utc": "2026-12-05T18:00:00Z",
+"away_goalie": "Jacob Markstrom",
+"away_status": "Unconfirmed",
+"home_goalie": "Jacob Fowler",
+"home_status": "Confirmed",
+"goalie_read_utc": "2026-12-05T13:45Z"
+},
+{
+"id": "2026020466",
+"away": "CBJ",
+"home": "NSH",
+"start_utc": "2026-12-05T19:00:00Z",
+"away_goalie": "Cam Talbot",
+"away_status": "Unconfirmed",
+"home_goalie": "Juuse Saros",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-05T13:45Z"
+},
+{
+"id": "2026020467",
+"away": "NJD",
+"home": "PIT",
+"start_utc": "2026-12-05T20:00:00Z",
+"away_goalie": "Connor Hellebuyck",
+"away_status": "Unconfirmed",
+"home_goalie": "Arturs Silovs",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-05T13:45Z"
+},
+{
+"id": "2026020468",
+"away": "WSH",
+"home": "CGY",
+"start_utc": "2026-12-05T20:30:00Z",
+"away_goalie": "Logan Thompson",
+"away_status": "Unconfirmed",
+"home_goalie": "Dustin Wolf",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-05T13:45Z"
+},
+{
+"id": "2026020469",
+"away": "TBL",
+"home": "OTT",
+"start_utc": "2026-12-06T00:00:00Z",
+"away_goalie": "Andrei Vasilevskiy",
+"away_status": "Unconfirmed",
+"home_goalie": "Linus Ullmark",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-05T13:45Z"
+},
+{
+"id": "2026020470",
+"away": "COL",
+"home": "NYR",
+"start_utc": "2026-12-06T00:00:00Z",
+"away_goalie": "Scott Wedgewood",
+"away_status": "Unconfirmed",
+"home_goalie": "Dylan Garand",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-05T13:45Z"
+},
+{
+"id": "2026020471",
+"away": "TOR",
+"home": "CAR",
+"start_utc": "2026-12-06T00:00:00Z",
+"away_goalie": "Sergei Bobrovsky",
+"away_status": "Unconfirmed",
+"home_goalie": "Pyotr Kochetkov",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-05T13:45Z"
+},
+{
+"id": "2026020472",
+"away": "WPG",
+"home": "VGK",
+"start_utc": "2026-12-06T00:00:00Z",
+"away_goalie": "Stuart Skinner",
+"away_status": "Unconfirmed",
+"home_goalie": "Adin Hill",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-05T13:45Z"
+},
+{
+"id": "2026020473",
+"away": "PHI",
+"home": "MIN",
+"start_utc": "2026-12-06T01:00:00Z",
+"away_goalie": "Joseph Woll",
+"away_status": "Unconfirmed",
+"home_goalie": "Jesper Wallstedt",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-05T13:45Z"
+},
+{
+"id": "2026020474",
+"away": "UTA",
+"home": "LAK",
+"start_utc": "2026-12-06T03:00:00Z",
+"away_goalie": "Karel Vejmelka",
+"away_status": "Unconfirmed",
+"home_goalie": "Darcy Kuemper",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-05T13:45Z"
+},
+{
+"id": "2026020475",
+"away": "DAL",
+"home": "VAN",
+"start_utc": "2026-12-06T03:00:00Z",
+"away_goalie": "Jake Oettinger",
+"away_status": "Unconfirmed",
+"home_goalie": "Leevi Merilainen",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-05T13:45Z"
+}
+]

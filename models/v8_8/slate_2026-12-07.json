@@ -1,0 +1,46 @@
+[
+{
+"id": "2026020482",
+"away": "COL",
+"home": "NYI",
+"start_utc": "2026-12-07T18:00:00Z",
+"away_goalie": "Scott Wedgewood",
+"away_status": "Unconfirmed",
+"home_goalie": "Ilya Sorokin",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-07T10:43Z"
+},
+{
+"id": "2026020483",
+"away": "CBJ",
+"home": "TBL",
+"start_utc": "2026-12-08T00:00:00Z",
+"away_goalie": "Cam Talbot",
+"away_status": "Unconfirmed",
+"home_goalie": "Andrei Vasilevskiy",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-07T10:43Z"
+},
+{
+"id": "2026020484",
+"away": "NJD",
+"home": "NYR",
+"start_utc": "2026-12-08T00:00:00Z",
+"away_goalie": "Connor Hellebuyck",
+"away_status": "Unconfirmed",
+"home_goalie": "Dylan Garand",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-07T10:43Z"
+},
+{
+"id": "2026020485",
+"away": "WSH",
+"home": "VAN",
+"start_utc": "2026-12-08T02:00:00Z",
+"away_goalie": "Logan Thompson",
+"away_status": "Unconfirmed",
+"home_goalie": "Kevin Lankinen",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-07T10:43Z"
+}
+]

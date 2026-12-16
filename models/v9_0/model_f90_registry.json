@@ -1,0 +1,21 @@
+{
+ "model": "F v9.0 (v8.9 + lineup talent)",
+ "created_utc": "2026-12-13T05:42:56Z",
+ "intercept": 0.045557477749010755,
+ "coef_logit_f89": 0.6470941961657777,
+ "coef_lineup": 0.11211875546035009,
+ "n_train": 17434,
+ "lineup_rating": {
+  "metric": "MoneyPuck gameScore per game, situation all",
+  "weights": [
+   1,
+   0.5,
+   0.25
+  ],
+  "shrink_games": 10,
+  "replacement": 0.0
+ },
+ "same_sample_brier": 0.2350030239958061,
+ "base_same_sample_brier": 0.23674871612272777,
+ "walk_forward": "research/context_factor_results.csv: hist 2009-26 .2353 vs v8.9 design .2369 (diff -1.61e-3, 95% CI -2.32..-0.95, 15 of 18 seasons better); 2026-27 to Dec 7 .2271 vs .2294 (CI -6.0..+1.3)"
+}

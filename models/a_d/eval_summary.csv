@@ -1,0 +1,37 @@
+window,model,n,W,L,acc,brier,logloss
+Historical 2009-10..2025-26,A,17034,9713,7321,0.5702,0.2433,0.6796
+Historical 2009-10..2025-26,B,17034,9692,7342,0.569,0.2444,0.6818
+Historical 2009-10..2025-26,C,17034,9458,7576,0.5552,0.2448,0.6827
+Historical 2009-10..2025-26,D_wf,17034,10084,6950,0.592,0.2378,0.6681
+Historical 2009-10..2025-26,D_arch,17034,9811,7223,0.576,0.2431,0.6802
+Historical 2009-10..2025-26,F_wf,17034,10022,7012,0.5884,0.2385,0.6696
+Historical 2009-10..2025-26,HOME,17034,9312,7722,0.5467,0.2479,0.689
+2026-27 season to Dec 7,A,400,236,164,0.59,0.2423,0.6776
+2026-27 season to Dec 7,B,400,243,157,0.6075,0.239,0.6711
+2026-27 season to Dec 7,C,400,219,181,0.5475,0.2434,0.6797
+2026-27 season to Dec 7,D_wf,400,243,157,0.6075,0.2345,0.6615
+2026-27 season to Dec 7,F_wf,400,237,163,0.5925,0.2353,0.6629
+2026-27 season to Dec 7,HOME,400,204,196,0.51,0.2513,0.6959
+2026-27 from Nov 13 (D_arch out of sample),A,176,101,75,0.5739,0.2408,0.6747
+2026-27 from Nov 13 (D_arch out of sample),B,176,105,71,0.5966,0.24,0.6732
+2026-27 from Nov 13 (D_arch out of sample),C,176,98,78,0.5568,0.2439,0.681
+2026-27 from Nov 13 (D_arch out of sample),D_wf,176,105,71,0.5966,0.2432,0.6815
+2026-27 from Nov 13 (D_arch out of sample),D_arch,176,101,75,0.5739,0.2479,0.6941
+2026-27 from Nov 13 (D_arch out of sample),F_wf,176,104,72,0.5909,0.2431,0.6818
+2026-27 from Nov 13 (D_arch out of sample),HOME,176,79,97,0.4489,0.2572,0.7076
+"Nov 30-Dec 7 (new, not graded before)",A,55,40,15,0.7273,0.2212,0.635
+"Nov 30-Dec 7 (new, not graded before)",B,55,35,20,0.6364,0.2319,0.6568
+"Nov 30-Dec 7 (new, not graded before)",C,55,33,22,0.6,0.2358,0.6642
+"Nov 30-Dec 7 (new, not graded before)",D_arch,55,36,19,0.6545,0.2186,0.6308
+"Nov 30-Dec 7 (new, not graded before)",D_wf,55,41,14,0.7455,0.2106,0.614
+"Nov 30-Dec 7 (new, not graded before)",F_locked,55,39,16,0.7091,0.2138,0.6201
+"Nov 30-Dec 7 (new, not graded before)",F_wf,55,40,15,0.7273,0.2102,0.6127
+"Nov 30-Dec 7 (new, not graded before)",HOME,55,25,30,0.4545,0.2567,0.7065
+Nov 30-Dec 7 with market odds,A,45,34,11,0.7556,0.2174,0.6273
+Nov 30-Dec 7 with market odds,B,45,28,17,0.6222,0.2319,0.6567
+Nov 30-Dec 7 with market odds,C,45,29,16,0.6444,0.2337,0.6602
+Nov 30-Dec 7 with market odds,D_arch,45,29,16,0.6444,0.2171,0.6276
+Nov 30-Dec 7 with market odds,D_wf,45,34,11,0.7556,0.2056,0.604
+Nov 30-Dec 7 with market odds,F_locked,45,33,12,0.7333,0.207,0.606
+Nov 30-Dec 7 with market odds,F_wf,45,34,11,0.7556,0.2061,0.6046
+Nov 30-Dec 7 with market odds,MKT,45,33,12,0.7333,0.2078,0.607

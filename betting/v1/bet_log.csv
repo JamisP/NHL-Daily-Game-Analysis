@@ -1,0 +1,9 @@
+date_et,game_id,matchup,start_utc,team,venue,underdog,F_raw,market_novig,our_est,best_book,best_american,best_dec,breakeven,edge,stake,screened_utc,odds_file,status,placed_book,placed_american,placed_stake,closing_american,result,profit
+2026-12-06,2026020481,BUF@SEA,2026-12-07T01:10Z,SEA,home,True,0.504,0.399,0.438,bovada,147,2.47,0.405,0.081,10.0,20261206T221857Z,nhl_odds_raw_20261206T160216Z.csv,candidate,,,,140,W,14.70
+2026-12-06,2026020478,OTT@MTL,2026-12-07T00:10Z,OTT,away,True,0.538,0.487,0.526,ballybet,102,2.02,0.495,0.062,10.0,20261206T221857Z,nhl_odds_raw_20261206T160216Z.csv,candidate_dropped_goalies,,,,-102,W,10.20
+2026-12-08,2026020488,BOS@FLA,2026-12-09T00:08Z,BOS,away,True,0.497,0.441,0.482,betrivers,125,2.25,0.444,0.085,2.7,20261208T190956Z,nhl_odds_raw_20261208T190745Z.csv,candidate,,,,,,
+2026-12-08,2026020491,COL@STL,2026-12-09T01:09Z,COL,away,False,0.57,0.509,0.553,lowvig,-109,1.917,0.522,0.06,2.64,20261208T190956Z,nhl_odds_raw_20261208T190745Z.csv,candidate,,,,,,
+2026-12-08,2026020495,SEA@SJS,2026-12-09T03:10Z,SEA,away,True,0.444,0.444,0.457,betonlineag,127,2.27,0.441,0.039,1.21,20261208T190956Z,nhl_odds_raw_20261208T190745Z.csv,candidate,,,,,,
+2026-12-08,2026020487,ANA@OTT,2026-12-09T00:10Z,ANA,away,True,0.376,0.37,0.387,betonlineag,165,2.65,0.377,0.025,0.61,20261208T190956Z,nhl_odds_raw_20261208T190745Z.csv,candidate,,,,,,
+2026-12-08,2026020490,NYR@CAR,2026-12-09T00:07Z,NYR,away,True,0.217,0.252,0.248,draftkings,300,4.0,0.25,-0.008,10,20261208T1925Z,nhl_odds_raw_20261208T190745Z.csv,candidate_extra,,,,,,
+2026-12-08,2026020493,NSH@CGY,2026-12-09T01:10Z,NSH,away,False,0.591,0.572,0.595,betrivers,-141,1.709,0.585,0.017,10,20261208T1925Z,nhl_odds_raw_20261208T190745Z.csv,candidate_extra,,,,,,

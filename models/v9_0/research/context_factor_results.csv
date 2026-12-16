@@ -1,0 +1,23 @@
+test,hist,d_hist_x1000,hist_ci,y2026,d_2026_x1000,ci_2026,d_mktgames,new_coef
+"lineup talent, LAST GAME lineup (no news) gameScore",0.2353,-1.61,"[-2.32,-0.95]",0.2271,-2.37,"[-6.02,1.26]",-6.43,gs_abs_lag_rd=0.288
+"lineup talent, avg last 5 lineups gameScore",0.2355,-1.45,"[-2.10,-0.76]",0.2279,-1.57,"[-4.89,1.96]",-4.19,gs_abs_l5_rd=0.279
+"lineup talent, LAST GAME lineup xGD",0.2359,-1.03,"[-1.54,-0.51]",0.2279,-1.57,"[-4.78,1.68]",-3.78,xg_abs_lag_rd=0.255
+lineup talent last game gs+xg,0.2353,-1.62,"[-2.30,-0.96]",0.227,-2.41,"[-6.26,1.59]",-6.48,gs_abs_lag_rd=0.262;xg_abs_lag_rd=0.047
+lineup talent TONIGHT gs+xg,0.235,-1.95,"[-2.73,-1.18]",0.2278,-1.69,"[-5.80,2.53]",-5.99,gs_abs_rd=0.289;xg_abs_rd=0.052
+"streak (signed, capped 6)",0.237,0.07,"[0.00,0.13]",0.2294,0.0,"[-0.04,0.04]",-0.0,streak_c_sd=-0.002
+hot3/cold3 flags,0.2371,0.14,"[0.04,0.25]",0.2293,-0.11,"[-0.25,0.03]",0.2,hot3_sd=-0.004;cold3_sd=-0.006
+last-10 win%,0.237,0.04,"[-0.06,0.14]",0.2297,0.26,"[-0.06,0.59]",0.7,l10_w_sd=0.023
+last-5 win%,0.237,0.11,"[-0.00,0.22]",0.2295,0.04,"[-0.16,0.23]",0.09,l5_w_sd=-0.012
+last-10 goal diff,0.2369,0.01,"[-0.11,0.12]",0.2295,0.09,"[-0.19,0.37]",0.32,l10_gd_sd=0.024
+last-10 luck (G-xG),0.237,0.06,"[0.00,0.12]",0.2294,-0.01,"[-0.04,0.03]",-0.01,l10_res_sd=0.002
+form gap (L10 - season win%),0.237,0.04,"[-0.04,0.13]",0.2296,0.11,"[-0.03,0.25]",0.3,form_gap_sd=0.009
+all streak/form,0.237,0.11,"[-0.05,0.27]",0.23,0.53,"[-0.19,1.23]",1.32,streak_c_sd=-0.014;l10_w_sd=0.092;l10_res_sd=-0.015;form_gap_sd=-0.041
+"lineup vs usual, last game (no news) gameScore",0.2366,-0.32,"[-0.68,0.03]",0.2289,-0.58,"[-2.67,1.48]",0.99,gs_lag_rd=0.102
+"lineup vs usual, last game (no news) xGD",0.237,0.05,"[-0.02,0.12]",0.2293,-0.1,"[-0.44,0.26]",0.82,xg_lag_rd=0.021
+"lineup vs usual, TONIGHT (perfect news) gameScore",0.2364,-0.57,"[-1.03,-0.07]",0.2299,0.44,"[-2.37,3.24]",2.14,gs_oracle_rd=0.132
+"lineup vs usual, TONIGHT (perfect news) xGD",0.2369,-0.02,"[-0.14,0.11]",0.2295,0.09,"[-0.72,0.90]",2.35,xg_oracle_rd=0.046
+lineup total talent TONIGHT gameScore,0.235,-1.94,"[-2.71,-1.12]",0.2278,-1.66,"[-5.82,2.57]",-6.13,gs_abs_rd=0.319
+lineup total talent TONIGHT xGD,0.2357,-1.24,"[-1.80,-0.68]",0.2283,-1.15,"[-4.59,2.35]",-2.65,xg_abs_rd=0.285
+"both lineup TONIGHT (rel+abs, gs+xg)",0.2349,-2.05,"[-2.81,-1.25]",0.228,-1.42,"[-5.73,3.16]",-6.23,gs_oracle_rd=0.098;gs_abs_rd=0.216;xg_oracle_rd=-0.06;xg_abs_rd=0.095
+roster churn vs last game,0.237,0.08,"[-0.11,0.27]",0.2297,0.25,"[-0.37,0.90]",-0.16,churn_rd=-0.031
+rest/travel/tz/games_7d (re-check),0.237,0.07,"[-0.09,0.23]",0.2299,0.45,"[-0.47,1.25]",-1.09,rest_d=-0.023;travel_km_d=-0.024;tz_d=0.04;games_7d_d=-0.036

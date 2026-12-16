@@ -1,0 +1,46 @@
+[
+{
+"id": "2026020510",
+"away": "NYR",
+"home": "DET",
+"start_utc": "2026-12-12T00:00:00Z",
+"away_goalie": "Joonas Korpisalo",
+"away_status": "Unconfirmed",
+"home_goalie": "Daniil Tarasov",
+"home_status": "Confirmed",
+"goalie_read_utc": "2026-12-11T13:43Z"
+},
+{
+"id": "2026020511",
+"away": "CGY",
+"home": "PHI",
+"start_utc": "2026-12-12T00:00:00Z",
+"away_goalie": "Devin Cooley",
+"away_status": "Unconfirmed",
+"home_goalie": "Joseph Woll",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-11T13:43Z"
+},
+{
+"id": "2026020512",
+"away": "NYI",
+"home": "CAR",
+"start_utc": "2026-12-12T00:00:00Z",
+"away_goalie": "Semyon Varlamov",
+"away_status": "Likely",
+"home_goalie": "Brandon Bussi",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-11T13:43Z"
+},
+{
+"id": "2026020513",
+"away": "LAK",
+"home": "SJS",
+"start_utc": "2026-12-12T03:00:00Z",
+"away_goalie": "Darcy Kuemper",
+"away_status": "Unconfirmed",
+"home_goalie": "Alex Nedeljkovic",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-11T13:43Z"
+}
+]

@@ -1,0 +1,55 @@
+{
+ "model": "F v8.9 (Lean 7 + A smoothed goal rate)",
+ "created_utc": "2026-12-08T20:07:52Z",
+ "features": [
+  "xgd_pg_d",
+  "gd_pg_d",
+  "xg5_share_d",
+  "xg5_share_l5_d",
+  "b2b_d",
+  "special_teams_net_d",
+  "starter_gsax60_d",
+  "A_goals_logit"
+ ],
+ "mean": [
+  -0.0106045,
+  -0.00656757,
+  -0.00078717,
+  -0.00227541,
+  -0.11821728,
+  -0.00503157,
+  0.01240709,
+  -0.00217189
+ ],
+ "scale": [
+  0.62857161,
+  0.93079605,
+  0.05345859,
+  0.08580632,
+  0.46548725,
+  0.24367804,
+  0.23869835,
+  0.24506447
+ ],
+ "coef": [
+  0.15086403,
+  -0.47228272,
+  0.09712086,
+  0.05478393,
+  -0.10510497,
+  0.00057252,
+  0.10067658,
+  0.64312465
+ ],
+ "intercept": 0.19281872,
+ "n_train": 17434,
+ "train_window": "2009-10 .. 2026-27 through 2026-12-07",
+ "C": 0.1,
+ "same_sample_brier": 0.2361058428844902,
+ "walk_forward_test": "models/a_d/components_output.txt: 2009-26 Brier .2369 vs v8.8-F .2385 (diff -1.06e-3, 95% CI -1.87..-0.24 on 2019-25); 2026-27 .2294 vs .2353",
+ "inputs": {
+  "preds_abcd": "54c20fe7072e9bdb",
+  "f_features": "09da8147b3883293"
+ },
+ "notes": "Frozen. starter_gsax60_d uses projected starters (missing -> training mean, i.e. 0 diff). A_goals_logit = logit of Model A Skellam win prob from shrunk season goals for/against (prior 3, k=5), shootout winning goal removed."
+}

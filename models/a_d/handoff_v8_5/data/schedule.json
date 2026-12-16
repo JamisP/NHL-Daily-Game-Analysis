@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-30",
+  "asof": "2026-11-30T13:58:36-05:00",
+  "source": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-november-30-2026",
+  "goalieSource": "https://www.dailyfaceoff.com/starting-goalies/2026-11-30",
+  "games": [
+    {
+      "away": "OTT",
+      "home": "NSH",
+      "time": "13:00",
+      "started": true,
+      "goalies": [
+        [
+          "Linus Ullmark",
+          "Confirmed",
+          "2026-11-30T17:30:02Z"
+        ],
+        [
+          "Juuse Saros",
+          "Confirmed",
+          "2026-11-30T17:30:20Z"
+        ]
+      ]
+    },
+    {
+      "away": "CAR",
+      "home": "NYR",
+      "time": "19:00",
+      "started": false,
+      "goalies": [
+        [
+          "Brandon Bussi",
+          "Likely",
+          "2026-11-30T16:09:29Z"
+        ],
+        [
+          "Joonas Korpisalo",
+          "Confirmed",
+          "2026-11-30T16:46:19Z"
+        ]
+      ]
+    },
+    {
+      "away": "CBJ",
+      "home": "PIT",
+      "time": "19:00",
+      "started": false,
+      "goalies": [
+        [
+          "Cam Talbot",
+          "Confirmed",
+          "2026-11-30T16:08:02Z"
+        ],
+        [
+          "Sergei Murashov",
+          "Confirmed",
+          "2026-11-30T16:27:11Z"
+        ]
+      ]
+    },
+    {
+      "away": "PHI",
+      "home": "TOR",
+      "time": "19:30",
+      "started": false,
+      "goalies": [
+        [
+          "Dan Vladar",
+          "Confirmed",
+          "2026-11-30T17:27:00Z"
+        ],
+        [
+          "Anthony Stolarz",
+          "Likely",
+          "2026-11-30T15:34:44Z"
+        ]
+      ]
+    },
+    {
+      "away": "CHI",
+      "home": "WPG",
+      "time": "19:30",
+      "started": false,
+      "goalies": [
+        [
+          "Drew Commesso",
+          "Unconfirmed",
+          null
+        ],
+        [
+          "Stuart Skinner",
+          "Likely",
+          "2026-11-30T15:26:49Z"
+        ]
+      ]
+    },
+    {
+      "away": "MTL",
+      "home": "UTA",
+      "time": "21:30",
+      "started": false,
+      "goalies": [
+        [
+          "Jacob Fowler",
+          "Confirmed",
+          "2026-11-29T20:22:38Z"
+        ],
+        [
+          "Karel Vejmelka",
+          "Likely",
+          "2026-11-30T17:54:39Z"
+        ]
+      ]
+    }
+  ]
+}

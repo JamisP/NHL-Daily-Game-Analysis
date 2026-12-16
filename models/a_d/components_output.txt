@@ -1,0 +1,88 @@
+                            variant              group  brier_hist  brier_2026   vs  diff_x1000   ci_lo   ci_hi
+                 solo:A_goals_logit 1 single component      0.2405      0.2435 HOME     -7.4105 -8.5375 -6.2669
+                    solo:B_xg_logit 1 single component      0.2395      0.2331 HOME     -8.3805 -9.6209 -7.2128
+                 solo:C_goalie_rate 1 single component      0.2474      0.2524 HOME     -0.5520 -0.8355 -0.2403
+                         solo:D_b2b 1 single component      0.2473      0.2502 HOME     -0.6176 -0.8922 -0.3421
+                  solo:D_special_xg 1 single component      0.2454      0.2431 HOME     -2.5223 -3.1105 -1.9500
+                   solo:xg5_share_d 1 single component      0.2409      0.2340 HOME     -7.0514 -8.0491 -5.9846
+                solo:xg5_share_l5_d 1 single component      0.2443      0.2418 HOME     -3.5723 -4.3076 -2.8404
+                      solo:xgd_pg_d 1 single component      0.2400      0.2328 HOME     -7.9516 -9.1141 -6.8192
+                       solo:gd_pg_d 1 single component      0.2413      0.2451 HOME     -6.5801 -7.7195 -5.5604
+                    solo:pp_xg_pg_d 1 single component      0.2463      0.2473 HOME     -1.6291 -2.0592 -1.1788
+                   solo:pk_xga_pg_d 1 single component      0.2475      0.2476 HOME     -0.4242 -0.7754 -0.0718
+           solo:special_teams_net_d 1 single component      0.2458      0.2438 HOME     -2.0903 -2.6450 -1.5447
+                    solo:fo_share_d 1 single component      0.2470      0.2485 HOME     -0.8590 -1.5121 -0.2189
+                solo:team_gsax_pg_d 1 single component      0.2474      0.2527 HOME     -0.5197 -0.8351 -0.2069
+                        solo:rest_d 1 single component      0.2478      0.2511 HOME     -0.1451 -0.3196  0.0214
+                         solo:b2b_d 1 single component      0.2473      0.2502 HOME     -0.6176 -0.8909 -0.3324
+                    solo:games_7d_d 1 single component      0.2479      0.2515 HOME     -0.0512 -0.2107  0.1155
+                   solo:travel_km_d 1 single component      0.2480      0.2511 HOME      0.1011  0.0020  0.1994
+                          solo:tz_d 1 single component      0.2480      0.2511 HOME      0.0535 -0.0632  0.1775
+              solo:starter_gsax60_d 1 single component      0.2465      0.2472 HOME     -1.3869 -1.8374 -0.9484
+                        raw model A 1 single component      0.2433      0.2423 HOME     -4.6233 -5.8667 -3.3699
+                        raw model B 1 single component      0.2444      0.2390 HOME     -3.5487 -4.5804 -2.5225
+                        raw model C 1 single component      0.2448      0.2434 HOME     -3.0692 -4.4618 -1.7631
+                        D (5 feats)         2 baseline      0.2378      0.2344 F_wf     -0.7042 -1.2129 -0.2089
+                       F (14 feats)         2 baseline      0.2385      0.2353 F_wf      0.0000  0.0000  0.0000
+                            F Lean7         2 baseline      0.2376      0.2321 F_wf     -0.8790 -1.3392 -0.4120
+                  F + A_goals_logit           3 into F      0.2377      0.2323 F_wf     -0.7793 -1.1190 -0.4597
+                     F + B_xg_logit           3 into F      0.2383      0.2353 F_wf     -0.1903 -0.4535  0.0796
+                  F + C_goalie_rate           3 into F      0.2385      0.2352 F_wf      0.0305 -0.0160  0.0762
+                          F + D_b2b           3 into F      0.2385      0.2353 F_wf     -0.0012 -0.0047  0.0022
+                   F + D_special_xg           3 into F      0.2383      0.2341 F_wf     -0.1641 -0.2863 -0.0377
+                     F + A,B logits           3 into F      0.2377      0.2328 F_wf     -0.8202 -1.1847 -0.4469
+                         F + all D5           3 into F      0.2377      0.2326 F_wf     -0.7760 -1.1603 -0.3884
+              Lean7 + A_goals_logit           3 into F      0.2369      0.2294 F_wf     -1.5531 -2.1259 -1.0084
+                 Lean7 + A,B logits           3 into F      0.2369      0.2300 F_wf     -1.5896 -2.1815 -0.9999
+Lean7 - gd_pg - xgd_pg + A,B logits           3 into F      0.2371      0.2315 F_wf     -1.3421 -1.8510 -0.8435
+                  D - A_goals_logit       4 D ablation      0.2386      0.2328 D_wf      0.7975  0.3528  1.2371
+                     D - B_xg_logit       4 D ablation      0.2393      0.2400 D_wf      1.5507  1.0014  2.1040
+                  D - C_goalie_rate       4 D ablation      0.2377      0.2344 D_wf     -0.0683 -0.1383  0.0029
+                          D - D_b2b       4 D ablation      0.2384      0.2357 D_wf      0.6232  0.3634  0.8934
+                   D - D_special_xg       4 D ablation      0.2376      0.2346 D_wf     -0.1232 -0.3578  0.1089
+               D + starter_gsax60_d           4 into D      0.2373      0.2321 D_wf     -0.5059 -0.8186 -0.2077
+                 D + xg5_share_l5_d           4 into D      0.2377      0.2342 D_wf     -0.0313 -0.1412  0.0791
+                    D + xg5_share_d           4 into D      0.2376      0.2338 D_wf     -0.1241 -0.2522  0.0022
+                    D + travel_km_d           4 into D      0.2379      0.2343 D_wf      0.1471  0.0451  0.2459
+                         D + rest_d           4 into D      0.2378      0.2344 D_wf      0.0683  0.0026  0.1383
+                     D + fo_share_d           4 into D      0.2379      0.2342 D_wf      0.1263 -0.1795  0.4454
+               D + starter + xg5_l5           4 into D      0.2372      0.2318 D_wf     -0.5271 -0.8437 -0.2070
+                        raw (A+B)/2    5 Poisson fixes      0.2433      0.2401 D_wf      5.5203  4.4634  6.6460
+
+Brier by games played (min of both teams)
+A {Interval(4, 10, closed='right'): 0.2496, Interval(10, 20, closed='right'): 0.2488, Interval(20, 40, closed='right'): 0.2419, Interval(40, 90, closed='right'): 0.2414}
+B {Interval(4, 10, closed='right'): 0.2462, Interval(10, 20, closed='right'): 0.2464, Interval(20, 40, closed='right'): 0.2439, Interval(40, 90, closed='right'): 0.2437}
+C {Interval(4, 10, closed='right'): 0.2509, Interval(10, 20, closed='right'): 0.2494, Interval(20, 40, closed='right'): 0.2434, Interval(40, 90, closed='right'): 0.2433}
+D_wf {Interval(4, 10, closed='right'): 0.2446, Interval(10, 20, closed='right'): 0.243, Interval(20, 40, closed='right'): 0.2362, Interval(40, 90, closed='right'): 0.236}
+F_wf {Interval(4, 10, closed='right'): 0.246, Interval(10, 20, closed='right'): 0.243, Interval(20, 40, closed='right'): 0.237, Interval(40, 90, closed='right'): 0.2367}
+HOME {Interval(4, 10, closed='right'): 0.2483, Interval(10, 20, closed='right'): 0.2474, Interval(20, 40, closed='right'): 0.248, Interval(40, 90, closed='right'): 0.2479}
+n by bin {Interval(4, 10, closed='right'): 1461, Interval(10, 20, closed='right'): 2362, Interval(20, 40, closed='right'): 4717, Interval(40, 90, closed='right'): 8494}
+best transplant Lean7 + A,B logits
+== 2019-25
+Lean7 + A_goals_logit minus F_wf: -1.06 [-1.87, -0.24] n=7325
+F Lean7 minus F_wf: -0.41 [-1.00, +0.16] n=7325
+F + A_goals_logit minus F_wf: -0.75 [-1.35, -0.17] n=7325
+Lean7 + A_goals_logit minus F Lean7: -0.65 [-1.20, -0.09] n=7325
+D + starter_gsax60_d minus D_wf: -0.47 [-0.95, -0.00] n=7325
+D - C_goalie_rate minus D_wf: -0.02 [-0.06, +0.02] n=7325
+solo:A_goals_logit minus A: -2.51 [-3.76, -1.26] n=7325
+solo:B_xg_logit minus B: -5.51 [-7.09, -3.88] n=7325
+Lean7 + A_goals_logit minus D_wf: -0.98 [-1.72, -0.28] n=7325
+== 2026-27
+Lean7 + A_goals_logit minus F_wf: -5.87 [-11.27, -1.16] n=400
+F Lean7 minus F_wf: -3.26 [-5.96, -0.66] n=400
+F + A_goals_logit minus F_wf: -3.05 [-7.17, +1.06] n=400
+Lean7 + A_goals_logit minus F Lean7: -2.61 [-6.59, +1.16] n=400
+D + starter_gsax60_d minus D_wf: -2.35 [-4.43, -0.12] n=400
+D - C_goalie_rate minus D_wf: -0.02 [-0.23, +0.19] n=400
+solo:A_goals_logit minus A: +1.27 [-4.25, +6.81] n=400
+solo:B_xg_logit minus B: -5.99 [-13.10, +0.80] n=400
+Lean7 + A_goals_logit minus D_wf: -4.99 [-8.88, -1.13] n=400
+Lean7 + A_goals_logit n 45 brier 0.2047 W 32
+F Lean7 n 45 brier 0.2054 W 32
+F_wf n 45 brier 0.2061 W 34
+D_wf n 45 brier 0.2057 W 34
+F_locked n 45 brier 0.207 W 33
+MKT n 45 brier 0.2078 W 33
+A n 45 brier 0.2174 W 34
+solo:A_goals_logit n 45 brier 0.2092 W 35

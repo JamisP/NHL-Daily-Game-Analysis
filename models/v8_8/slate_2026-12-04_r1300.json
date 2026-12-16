@@ -1,0 +1,46 @@
+[
+{
+"id": "2026020460",
+"away": "SJS",
+"home": "NYI",
+"start_utc": "2026-12-05T00:00:00Z",
+"away_goalie": "Yaroslav Askarov",
+"away_status": "Unconfirmed",
+"home_goalie": "Semyon Varlamov",
+"home_status": "Confirmed",
+"goalie_read_utc": "2026-12-04T17:51Z"
+},
+{
+"id": "2026020461",
+"away": "CHI",
+"home": "STL",
+"start_utc": "2026-12-05T01:00:00Z",
+"away_goalie": "Drew Commesso",
+"away_status": "Likely",
+"home_goalie": "Joel Hofer",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-04T17:51Z"
+},
+{
+"id": "2026020462",
+"away": "BUF",
+"home": "VAN",
+"start_utc": "2026-12-05T02:00:00Z",
+"away_goalie": "Alex Lyon",
+"away_status": "Unconfirmed",
+"home_goalie": "Leevi Merilainen",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-04T17:51Z"
+},
+{
+"id": "2026020463",
+"away": "SEA",
+"home": "ANA",
+"start_utc": "2026-12-05T03:00:00Z",
+"away_goalie": "Joey Daccord",
+"away_status": "Unconfirmed",
+"home_goalie": "Lukas Dostal",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-04T17:51Z"
+}
+]

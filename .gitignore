@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.zip
+.env
+# Raw third-party data is downloaded locally, not committed (see README)
+Hockey Data/
+moneypuck_2026-27/
+uploads/
+models/v8_8/dailyfaceoff_*.html

@@ -1,0 +1,46 @@
+[
+{
+"id": "2026020527",
+"away": "BOS",
+"home": "CAR",
+"start_utc": "2026-12-13T18:00:00Z",
+"away_goalie": "Michael DiPietro",
+"away_status": "Confirmed",
+"home_goalie": "Pyotr Kochetkov",
+"home_status": "Confirmed",
+"goalie_read_utc": "2026-12-13T17:50Z"
+},
+{
+"id": "2026020528",
+"away": "CBJ",
+"home": "NYR",
+"start_utc": "2026-12-13T23:00:00Z",
+"away_goalie": "Jet Greaves",
+"away_status": "Unconfirmed",
+"home_goalie": "Dylan Garand",
+"home_status": "Confirmed",
+"goalie_read_utc": "2026-12-13T17:50Z"
+},
+{
+"id": "2026020529",
+"away": "ANA",
+"home": "TOR",
+"start_utc": "2026-12-14T00:00:00Z",
+"away_goalie": "Lukas Dostal",
+"away_status": "Unconfirmed",
+"home_goalie": "Sergei Bobrovsky",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-13T17:50Z"
+},
+{
+"id": "2026020530",
+"away": "TBL",
+"home": "STL",
+"start_utc": "2026-12-14T01:00:00Z",
+"away_goalie": "Dennis Hildeby",
+"away_status": "Unconfirmed",
+"home_goalie": "Jordan Binnington",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-13T17:50Z"
+}
+]

@@ -1,0 +1,270 @@
+{
+ "generated_utc": "2026-12-16T21:16Z",
+ "market_definition": "FanDuel + DraftKings average no-vig home-win probability (moneyline, includes OT/SO), latest pull before puck drop",
+ "models": [
+  {
+   "model": "v8.8 F",
+   "games": 93,
+   "first": "2026-11-30",
+   "last": "2026-12-15",
+   "model_record": "61-32",
+   "market_record": "61-32",
+   "brier_model": 0.2158,
+   "brier_mkt": 0.217,
+   "brier_diff": -0.0011,
+   "brier_diff_ci95": [
+    -0.0109,
+    0.0079
+   ],
+   "logloss_model": 0.6216,
+   "logloss_mkt": 0.6244,
+   "games_model_closer": 49,
+   "games_mkt_closer": 44,
+   "disagreements": 8,
+   "disagree_model_right": 4,
+   "disagree_mkt_right": 4,
+   "paper_all": {
+    "bets": 93,
+    "profit": -6.79
+   },
+   "paper_edge3": {
+    "bets": 52,
+    "wins": 30,
+    "profit": -0.59
+   },
+   "calibration": [
+    {
+     "bin": "50-55%",
+     "n": 19,
+     "predicted": 0.526,
+     "actual": 0.579
+    },
+    {
+     "bin": "55-60%",
+     "n": 28,
+     "predicted": 0.577,
+     "actual": 0.571
+    },
+    {
+     "bin": "60-65%",
+     "n": 19,
+     "predicted": 0.623,
+     "actual": 0.632
+    },
+    {
+     "bin": "65-70%",
+     "n": 13,
+     "predicted": 0.673,
+     "actual": 0.769
+    },
+    {
+     "bin": "70-100%",
+     "n": 14,
+     "predicted": 0.759,
+     "actual": 0.857
+    }
+   ],
+   "locked_before_odds": "84/93",
+   "locked_before_start": "93/93",
+   "lock_matches_grade": "93/93"
+  },
+  {
+   "model": "v8.9 F (main)",
+   "games": 48,
+   "first": "2026-12-08",
+   "last": "2026-12-15",
+   "model_record": "27-21",
+   "market_record": "27-21",
+   "brier_model": 0.234,
+   "brier_mkt": 0.2253,
+   "brier_diff": 0.0087,
+   "brier_diff_ci95": [
+    -0.0035,
+    0.0213
+   ],
+   "logloss_model": 0.6571,
+   "logloss_mkt": 0.6403,
+   "games_model_closer": 25,
+   "games_mkt_closer": 23,
+   "disagreements": 4,
+   "disagree_model_right": 2,
+   "disagree_mkt_right": 2,
+   "paper_all": {
+    "bets": 48,
+    "profit": -6.94
+   },
+   "paper_edge3": {
+    "bets": 28,
+    "wins": 11,
+    "profit": -9.7
+   },
+   "calibration": [
+    {
+     "bin": "50-55%",
+     "n": 13,
+     "predicted": 0.524,
+     "actual": 0.538
+    },
+    {
+     "bin": "55-60%",
+     "n": 7,
+     "predicted": 0.579,
+     "actual": 0.429
+    },
+    {
+     "bin": "60-65%",
+     "n": 13,
+     "predicted": 0.628,
+     "actual": 0.462
+    },
+    {
+     "bin": "65-70%",
+     "n": 6,
+     "predicted": 0.662,
+     "actual": 0.5
+    },
+    {
+     "bin": "70-100%",
+     "n": 9,
+     "predicted": 0.758,
+     "actual": 0.889
+    }
+   ],
+   "locked_before_odds": "48/48",
+   "locked_before_start": "48/48",
+   "lock_matches_grade": "48/48"
+  },
+  {
+   "model": "v8.9 goalie-if-confirmed (bet plans)",
+   "games": 48,
+   "first": "2026-12-08",
+   "last": "2026-12-15",
+   "model_record": "29-19",
+   "market_record": "27-21",
+   "brier_model": 0.2275,
+   "brier_mkt": 0.2253,
+   "brier_diff": 0.0022,
+   "brier_diff_ci95": [
+    -0.0078,
+    0.0123
+   ],
+   "logloss_model": 0.6432,
+   "logloss_mkt": 0.6403,
+   "games_model_closer": 26,
+   "games_mkt_closer": 22,
+   "disagreements": 2,
+   "disagree_model_right": 2,
+   "disagree_mkt_right": 0,
+   "paper_all": {
+    "bets": 48,
+    "profit": -2.43
+   },
+   "paper_edge3": {
+    "bets": 17,
+    "wins": 9,
+    "profit": -2.68
+   },
+   "calibration": [
+    {
+     "bin": "50-55%",
+     "n": 13,
+     "predicted": 0.526,
+     "actual": 0.615
+    },
+    {
+     "bin": "55-60%",
+     "n": 9,
+     "predicted": 0.579,
+     "actual": 0.444
+    },
+    {
+     "bin": "60-65%",
+     "n": 11,
+     "predicted": 0.621,
+     "actual": 0.364
+    },
+    {
+     "bin": "65-70%",
+     "n": 9,
+     "predicted": 0.673,
+     "actual": 0.778
+    },
+    {
+     "bin": "70-100%",
+     "n": 6,
+     "predicted": 0.769,
+     "actual": 1.0
+    }
+   ],
+   "locked_before_odds": "48/48",
+   "locked_before_start": "48/48",
+   "lock_matches_grade": "48/48"
+  },
+  {
+   "model": "v9.0 F (challenger)",
+   "games": 20,
+   "first": "2026-12-13",
+   "last": "2026-12-15",
+   "model_record": "9-11",
+   "market_record": "8-12",
+   "brier_model": 0.2568,
+   "brier_mkt": 0.2527,
+   "brier_diff": 0.0041,
+   "brier_diff_ci95": [
+    -0.0119,
+    0.0214
+   ],
+   "logloss_model": 0.7038,
+   "logloss_mkt": 0.6969,
+   "games_model_closer": 12,
+   "games_mkt_closer": 8,
+   "disagreements": 1,
+   "disagree_model_right": 1,
+   "disagree_mkt_right": 0,
+   "paper_all": {
+    "bets": 20,
+    "profit": 0.88
+   },
+   "paper_edge3": {
+    "bets": 12,
+    "wins": 6,
+    "profit": -2.35
+   },
+   "calibration": [
+    {
+     "bin": "50-55%",
+     "n": 5,
+     "predicted": 0.52,
+     "actual": 0.2
+    },
+    {
+     "bin": "55-60%",
+     "n": 6,
+     "predicted": 0.568,
+     "actual": 0.5
+    },
+    {
+     "bin": "60-65%",
+     "n": 4,
+     "predicted": 0.637,
+     "actual": 0.5
+    },
+    {
+     "bin": "65-70%",
+     "n": 1,
+     "predicted": 0.698,
+     "actual": 1.0
+    },
+    {
+     "bin": "70-100%",
+     "n": 4,
+     "predicted": 0.77,
+     "actual": 0.5
+    }
+   ],
+   "locked_before_odds": "20/20",
+   "locked_before_start": "20/20",
+   "lock_matches_grade": "20/20"
+  }
+ ]
+}

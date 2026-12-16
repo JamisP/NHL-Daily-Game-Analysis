@@ -1,0 +1,35 @@
+[
+{
+"id": "2026020496",
+"away": "DET",
+"home": "NJD",
+"start_utc": "2026-12-10T00:00:00Z",
+"away_goalie": "Daniil Tarasov",
+"away_status": "Confirmed",
+"home_goalie": "Connor Hellebuyck",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-09T08:28Z"
+},
+{
+"id": "2026020497",
+"away": "TOR",
+"home": "DAL",
+"start_utc": "2026-12-10T00:30:00Z",
+"away_goalie": "Sergei Bobrovsky",
+"away_status": "Unconfirmed",
+"home_goalie": "Jake Oettinger",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-09T08:28Z"
+},
+{
+"id": "2026020498",
+"away": "SJS",
+"home": "LAK",
+"start_utc": "2026-12-10T02:30:00Z",
+"away_goalie": "Yaroslav Askarov",
+"away_status": "Unconfirmed",
+"home_goalie": "Darcy Kuemper",
+"home_status": "Unconfirmed",
+"goalie_read_utc": "2026-12-09T08:28Z"
+}
+]

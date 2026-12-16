@@ -1,0 +1,117 @@
+game_id,game_date_et,away,home,away_score,home_score,last_period_type,home_win,F_team,F_starter,A,B,C,D,source,graded_utc
+2026020431,2026-11-30,CAR,NYR,5,0,REG,0,0.3543,0.3364,0.377100999290245,0.4463746232618337,0.4255425851162776,0.418457538012986,api-web.nhle.com score 2026-11-30 cross-checked with team feed or NHL game summary,2026-12-01T14:05Z
+2026020432,2026-11-30,CBJ,PIT,5,3,REG,0,0.5728,0.5451,0.5162546996862559,0.5029437283783752,0.4618389720509933,0.5907374443129882,api-web.nhle.com score 2026-11-30 cross-checked with team feed or NHL game summary,2026-12-01T14:05Z
+2026020433,2026-11-30,PHI,TOR,2,3,REG,1,0.604,0.6323,0.5340875491697367,0.4750429567735209,0.5138597579653369,0.4665468415018285,api-web.nhle.com score 2026-11-30 cross-checked with team feed or NHL game summary,2026-12-01T14:05Z
+2026020434,2026-11-30,CHI,WPG,3,2,REG,0,0.7221,0.7068,0.5610684010538373,0.5540919484725156,0.5595107690032958,0.8210347434979932,api-web.nhle.com score 2026-11-30 cross-checked with team feed or NHL game summary,2026-12-01T14:05Z
+2026020435,2026-11-30,MTL,UTA,0,1,OT,1,0.6057,0.5662,0.5098798810029587,0.5469254624313042,0.4714078199637386,0.7156674397715023,api-web.nhle.com score 2026-11-30 cross-checked with team feed or NHL game summary,2026-12-01T14:05Z
+2026020436,2026-12-01,CGY,DET,3,1,REG,0,0.6221,0.6197,,,,,api-web.nhle.com score 2026-12-01 + NHL game summary GS020436 [two official sources],2026-12-02T13:50Z
+2026020438,2026-12-01,FLA,NYI,6,3,REG,0,0.5256,0.5488,,,,,api-web.nhle.com score 2026-12-01 + NHL game summary GS020438 [two official sources],2026-12-02T13:50Z
+2026020439,2026-12-01,VAN,WSH,0,3,REG,1,0.7397,0.7724,,,,,"api-web.nhle.com score 2026-12-01 [score API only; team feeds and game summary not yet updated, recheck pending]",2026-12-02T13:50Z
+2026020437,2026-12-01,SJS,NJD,2,5,REG,1,0.7404,0.7828,,,,,api-web.nhle.com score 2026-12-01 + NHL game summary GS020437 [two official sources],2026-12-02T13:50Z
+2026020440,2026-12-01,COL,BOS,6,3,REG,0,0.5328,0.5457,,,,,api-web.nhle.com score 2026-12-01 + NHL game summary GS020440 [two official sources],2026-12-02T13:50Z
+2026020441,2026-12-01,BUF,EDM,2,3,SO,1,0.5996,0.6015,,,,,api-web.nhle.com score 2026-12-01 + NHL game summary GS020441 [two official sources],2026-12-02T13:50Z
+2026020442,2026-12-01,DAL,SEA,4,2,REG,0,0.4181,0.4205,,,,,"api-web.nhle.com score 2026-12-01 [score API only; team feeds and game summary not yet updated, recheck pending]",2026-12-02T13:50Z
+2026020443,2026-12-01,MIN,ANA,5,4,OT,0,0.3664,0.3544,,,,,api-web.nhle.com score 2026-12-01 + ANA team feed [two official sources],2026-12-02T13:50Z
+2026020444,2026-12-01,VGK,LAK,3,4,SO,1,0.4357,0.4459,,,,,"api-web.nhle.com score 2026-12-01 [score API only; team feeds and game summary not yet updated, recheck pending]",2026-12-02T13:50Z
+2026020445,2026-12-02,TBL,MTL,2,1,REG,0,0.4739,0.4923,,,,,api-web.nhle.com score 2026-12-02 + NHL game summary GS020445 [9 AM lock graded],2026-12-03T13:55Z
+2026020446,2026-12-02,PIT,STL,3,2,REG,0,0.5824,0.6301,,,,,api-web.nhle.com score 2026-12-02 + STL team feed [9 AM lock graded],2026-12-03T13:55Z
+2026020447,2026-12-02,WPG,UTA,5,6,SO,1,0.6696,0.6641,,,,,api-web.nhle.com score 2026-12-02 + UTA team feed + GS020447 (5-5 after OT) [9 AM lock graded],2026-12-03T13:55Z
+2026020448,2026-12-03,FLA,TOR,2,1,REG,0,0.4682,0.4804,,,,,api-web.nhle.com score 2026-12-03 + NHL game summary GS020448 [two official sources; 9 AM lock graded],2026-12-04T13:55Z
+2026020449,2026-12-03,NJD,OTT,5,1,REG,0,0.5515,0.5223,,,,,api-web.nhle.com score 2026-12-03 + NHL game summary GS020449 [two official sources; 9 AM lock graded],2026-12-04T13:55Z
+2026020450,2026-12-03,COL,DET,4,0,REG,0,0.4093,0.4023,,,,,api-web.nhle.com score 2026-12-03 + NHL game summary GS020450 [two official sources; 9 AM lock graded],2026-12-04T13:55Z
+2026020451,2026-12-03,SJS,NYR,3,10,REG,1,0.7019,0.733,,,,,api-web.nhle.com score 2026-12-03 + NHL game summary GS020451 [two official sources; 9 AM lock graded],2026-12-04T13:55Z
+2026020452,2026-12-03,NYI,PHI,3,2,REG,0,0.4407,0.4626,,,,,api-web.nhle.com score 2026-12-03 + NYI team feed [two official sources; 9 AM lock graded],2026-12-04T13:55Z
+2026020453,2026-12-03,CBJ,CAR,3,2,REG,0,0.81,0.8103,,,,,api-web.nhle.com score 2026-12-03 + NHL game summary GS020453 [two official sources; 9 AM lock graded],2026-12-04T13:55Z
+2026020454,2026-12-03,CHI,NSH,0,6,REG,1,0.7029,0.6994,,,,,api-web.nhle.com score 2026-12-03 + NHL game summary GS020454 [two official sources; 9 AM lock graded],2026-12-04T13:55Z
+2026020455,2026-12-03,BUF,CGY,4,0,REG,0,0.4678,0.4838,,,,,api-web.nhle.com score 2026-12-03 + NHL game summary GS020455 [two official sources; 9 AM lock graded],2026-12-04T13:55Z
+2026020456,2026-12-03,WSH,EDM,2,4,REG,1,0.552,0.5241,,,,,api-web.nhle.com score 2026-12-03 + NHL game summary GS020456 [two official sources; 9 AM lock graded],2026-12-04T13:55Z
+2026020457,2026-12-03,DAL,SEA,3,4,REG,1,0.4256,0.4279,,,,,api-web.nhle.com score 2026-12-03 + DAL team feed [two official sources; 9 AM lock graded],2026-12-04T13:55Z
+2026020458,2026-12-03,UTA,VGK,1,6,REG,1,0.5871,0.6062,,,,,"api-web.nhle.com score 2026-12-03 [score API only; team feeds and game summary not yet updated, recheck pending; 9 AM lock graded]",2026-12-04T13:55Z
+2026020459,2026-12-03,MIN,LAK,5,3,REG,0,0.4039,0.3962,,,,,"LAK team feed (api-web.nhle.com club-schedule-season) [LAK team feed only; score API and MIN feed not yet updated, recheck pending; 9 AM lock graded]",2026-12-04T17:55Z
+2026020460,2026-12-04,SJS,NYI,3,2,REG,0,0.6614,0.665,,,,,api-web.nhle.com score 2026-12-04 + NHL game summary GS020460 [9 AM lock graded],2026-12-05T13:50Z
+2026020461,2026-12-04,CHI,STL,0,3,REG,1,0.7524,0.7485,,,,,api-web.nhle.com score 2026-12-04 + CHI team feed [9 AM lock graded],2026-12-05T13:50Z
+2026020462,2026-12-04,BUF,VAN,6,4,REG,0,0.432,0.4029,,,,,api-web.nhle.com score 2026-12-04 + NHL game summary GS020462 [9 AM lock graded],2026-12-05T13:50Z
+2026020463,2026-12-04,SEA,ANA,4,7,REG,1,0.6317,0.6301,,,,,api-web.nhle.com score 2026-12-04 + ANA and SEA team feeds [9 AM lock graded],2026-12-05T13:50Z
+2026020464,2026-12-05,DET,BOS,3,6,REG,1,0.6643,0.6796,,,,,api-web.nhle.com score 2026-12-05 + NHL game summary GS020464 [two official sources; 9 AM lock graded],2026-12-06T13:10Z
+2026020465,2026-12-05,FLA,MTL,2,4,REG,1,0.5393,0.5805,,,,,api-web.nhle.com score 2026-12-05 + NHL game summary GS020465 [two official sources; 9 AM lock graded],2026-12-06T13:10Z
+2026020466,2026-12-05,CBJ,NSH,2,1,REG,0,0.6111,0.6191,,,,,api-web.nhle.com score 2026-12-05 + NHL game summary GS020466 [two official sources; 9 AM lock graded],2026-12-06T13:10Z
+2026020467,2026-12-05,NJD,PIT,7,4,REG,0,0.4018,0.3372,,,,,api-web.nhle.com score 2026-12-05 + NHL game summary GS020467 [two official sources; 9 AM lock graded],2026-12-06T13:10Z
+2026020468,2026-12-05,WSH,CGY,10,3,REG,0,0.4288,0.3945,,,,,api-web.nhle.com score 2026-12-05 + NHL game summary GS020468 [two official sources; 9 AM lock graded],2026-12-06T13:10Z
+2026020469,2026-12-05,TBL,OTT,0,4,REG,1,0.5302,0.5154,,,,,api-web.nhle.com score 2026-12-05 + NHL game summary GS020469 [two official sources; 9 AM lock graded],2026-12-06T13:10Z
+2026020470,2026-12-05,COL,NYR,4,3,OT,0,0.5028,0.5135,,,,,api-web.nhle.com score 2026-12-05 + NHL game summary GS020470 [two official sources; 9 AM lock graded],2026-12-06T13:10Z
+2026020471,2026-12-05,TOR,CAR,3,4,OT,1,0.7947,0.7901,,,,,api-web.nhle.com score 2026-12-05 + NHL game summary GS020471 [two official sources; 9 AM lock graded],2026-12-06T13:10Z
+2026020472,2026-12-05,WPG,VGK,2,3,REG,1,0.6561,0.6484,,,,,api-web.nhle.com score 2026-12-05 + NHL game summary GS020472 [two official sources; 9 AM lock graded],2026-12-06T13:10Z
+2026020473,2026-12-05,PHI,MIN,1,2,REG,1,0.7343,0.7302,,,,,api-web.nhle.com score 2026-12-05 + NHL game summary GS020473 [two official sources; 9 AM lock graded],2026-12-06T13:10Z
+2026020474,2026-12-05,UTA,LAK,1,4,REG,1,0.4287,0.4367,,,,,api-web.nhle.com score 2026-12-05 + NHL game summary GS020474 [two official sources; 9 AM lock graded],2026-12-06T13:10Z
+2026020475,2026-12-05,DAL,VAN,5,2,REG,0,0.2477,0.2398,,,,,"api-web.nhle.com score 2026-12-05 [score API only; team feeds and game summary not yet updated, recheck pending; 9 AM lock graded]",2026-12-06T13:10Z
+2026020476,2026-12-06,SJS,PIT,2,3,OT,1,0.5655,0.559,,,,,api-web.nhle.com score 2026-12-06 + NHL game summary GS020476 [two official sources; 9 AM lock graded],2026-12-07T13:50Z
+2026020477,2026-12-06,NSH,STL,4,5,OT,1,0.6132,0.6164,,,,,api-web.nhle.com score 2026-12-06 + STL team feed [two official sources; 9 AM lock graded],2026-12-07T13:50Z
+2026020478,2026-12-06,OTT,MTL,2,1,REG,0,0.4621,0.4933,,,,,"api-web.nhle.com score 2026-12-06 [score API only; team feeds and game summary not yet updated, recheck pending; 9 AM lock graded]",2026-12-07T13:50Z
+2026020479,2026-12-06,EDM,CHI,4,2,REG,0,0.3667,0.3809,,,,,api-web.nhle.com score 2026-12-06 + NHL game summary GS020479 [two official sources; 9 AM lock graded],2026-12-07T13:50Z
+2026020480,2026-12-06,WPG,ANA,3,4,REG,1,0.5921,0.5872,,,,,api-web.nhle.com score 2026-12-06 + NHL game summary GS020480 [two official sources; 9 AM lock graded],2026-12-07T13:50Z
+2026020481,2026-12-06,BUF,SEA,3,5,REG,1,0.5037,0.4993,,,,,api-web.nhle.com score 2026-12-06 + NHL game summary GS020481 [two official sources; 9 AM lock graded],2026-12-07T13:50Z
+2026020482,2026-12-07,COL,NYI,2,1,SO,0,0.4442,0.4586,,,,,api-web.nhle.com score 2026-12-07 + NYI team feed [9 AM lock graded],2026-12-08T13:50Z
+2026020483,2026-12-07,CBJ,TBL,3,2,SO,0,0.714,0.7284,,,,,api-web.nhle.com score 2026-12-07 + NHL game summary GS020483 [9 AM lock graded],2026-12-08T13:50Z
+2026020484,2026-12-07,NJD,NYR,9,2,REG,0,0.5054,0.4857,,,,,api-web.nhle.com score 2026-12-07 + NHL game summary GS020484 [9 AM lock graded],2026-12-08T13:50Z
+2026020485,2026-12-07,WSH,VAN,4,2,REG,0,0.3327,0.2852,,,,,api-web.nhle.com score 2026-12-07 + WSH team feed [9 AM lock graded],2026-12-08T13:50Z
+2026020486,2026-12-08,VGK,MTL,5,3,REG,0,0.4795,0.5291,,,,,api-web.nhle.com score 2026-12-08 + MTL team feed [stats1207 lock graded],2026-12-09T13:46Z
+2026020487,2026-12-08,ANA,OTT,1,6,REG,1,0.6236,0.6248,,,,,api-web.nhle.com score 2026-12-08 + OTT team feed [stats1207 lock graded],2026-12-09T13:46Z
+2026020488,2026-12-08,BOS,FLA,3,7,REG,1,0.5035,0.476,,,,,api-web.nhle.com score 2026-12-08 + FLA team feed [stats1207 lock graded],2026-12-09T13:46Z
+2026020489,2026-12-08,CHI,PIT,3,5,REG,1,0.6931,0.6508,,,,,api-web.nhle.com score 2026-12-08 + PIT team feed [stats1207 lock graded],2026-12-09T13:46Z
+2026020490,2026-12-08,NYR,CAR,0,6,REG,1,0.783,0.7693,,,,,api-web.nhle.com score 2026-12-08 + CAR team feed [stats1207 lock graded],2026-12-09T13:46Z
+2026020491,2026-12-08,COL,STL,2,5,REG,1,0.4301,0.4329,,,,,api-web.nhle.com score 2026-12-08 + STL team feed [stats1207 lock graded],2026-12-09T13:46Z
+2026020492,2026-12-08,PHI,WPG,3,4,REG,1,0.5971,0.583,,,,,api-web.nhle.com score 2026-12-08 + WPG team feed [stats1207 lock graded],2026-12-09T13:46Z
+2026020493,2026-12-08,NSH,CGY,5,6,REG,1,0.4089,0.3928,,,,,api-web.nhle.com score 2026-12-08 + CGY team feed [stats1207 lock graded],2026-12-09T13:46Z
+2026020494,2026-12-08,EDM,MIN,5,1,REG,0,0.6206,0.6225,,,,,api-web.nhle.com score 2026-12-08 + MIN team feed [stats1207 lock graded],2026-12-09T13:46Z
+2026020495,2026-12-08,SEA,SJS,4,5,OT,1,0.5556,0.5366,,,,,api-web.nhle.com score 2026-12-08 + SJS team feed [stats1207 lock graded],2026-12-09T13:46Z
+2026020496,2026-12-09,DET,NJD,1,7,REG,1,0.6957,0.7247,,,,,api-web.nhle.com score 2026-12-09 + NJD team feed [9 AM lock graded],2026-12-10T13:43Z
+2026020497,2026-12-09,TOR,DAL,0,3,REG,1,0.6608,0.6557,,,,,api-web.nhle.com score 2026-12-09 + DAL team feed [9 AM lock graded],2026-12-10T13:43Z
+2026020498,2026-12-09,SJS,LAK,3,6,REG,1,0.697,0.7169,,,,,api-web.nhle.com score 2026-12-09 + LAK team feed [9 AM lock graded],2026-12-10T13:43Z
+2026020499,2026-12-10,EDM,BUF,3,1,REG,0,0.4653,0.4599,,,,,api-web.nhle.com score 2026-12-10 + BUF team feed [9 AM lock graded],2026-12-11T13:43Z
+2026020500,2026-12-10,ANA,MTL,4,3,OT,0,0.6263,0.6671,,,,,api-web.nhle.com score 2026-12-10 + MTL team feed [9 AM lock graded],2026-12-11T13:43Z
+2026020501,2026-12-10,VGK,OTT,2,5,REG,1,0.5355,0.552,,,,,api-web.nhle.com score 2026-12-10 + OTT team feed [9 AM lock graded],2026-12-11T13:43Z
+2026020502,2026-12-10,BOS,TBL,5,1,REG,0,0.5834,0.6169,,,,,api-web.nhle.com score 2026-12-10 + TBL team feed [9 AM lock graded],2026-12-11T13:43Z
+2026020503,2026-12-10,PIT,FLA,0,2,REG,1,0.5952,0.611,,,,,api-web.nhle.com score 2026-12-10 + FLA team feed [9 AM lock graded],2026-12-11T13:43Z
+2026020504,2026-12-10,CGY,NYI,3,2,REG,0,0.6035,0.5973,,,,,api-web.nhle.com score 2026-12-10 + NYI team feed [9 AM lock graded],2026-12-11T13:43Z
+2026020505,2026-12-10,MIN,CBJ,4,7,REG,1,0.3654,0.3573,,,,,api-web.nhle.com score 2026-12-10 + CBJ team feed [9 AM lock graded],2026-12-11T13:43Z
+2026020506,2026-12-10,CHI,WPG,2,5,REG,1,0.6641,0.6264,,,,,api-web.nhle.com score 2026-12-10 + WPG team feed [9 AM lock graded],2026-12-11T13:43Z
+2026020507,2026-12-10,STL,UTA,1,3,REG,1,0.6307,0.5666,,,,,api-web.nhle.com score 2026-12-10 + UTA team feed [9 AM lock graded],2026-12-11T13:43Z
+2026020508,2026-12-10,NSH,VAN,5,1,REG,0,0.3133,0.2821,,,,,api-web.nhle.com score 2026-12-10 + VAN team feed [9 AM lock graded],2026-12-11T13:43Z
+2026020509,2026-12-10,WSH,SEA,6,3,REG,0,0.374,0.323,,,,,api-web.nhle.com score 2026-12-10 + SEA team feed [9 AM lock graded],2026-12-11T13:43Z
+2026020510,2026-12-11,NYR,DET,5,4,OT,0,0.5339,0.5528,,,,,api-web.nhle.com score 2026-12-11 + DET team feed [9 AM lock graded],2026-12-12T13:43Z
+2026020511,2026-12-11,CGY,PHI,0,4,REG,1,0.6652,0.655,,,,,api-web.nhle.com score 2026-12-11 + PHI team feed [9 AM lock graded],2026-12-12T13:43Z
+2026020512,2026-12-11,NYI,CAR,2,3,OT,1,0.8255,0.8229,,,,,api-web.nhle.com score 2026-12-11 + CAR team feed [9 AM lock graded],2026-12-12T13:43Z
+2026020513,2026-12-11,LAK,SJS,2,5,REG,1,0.4266,0.4114,,,,,api-web.nhle.com score 2026-12-11 + SJS team feed [9 AM lock graded],2026-12-12T13:43Z
+2026020514,2026-12-12,NJD,BOS,5,3,REG,0,0.4422,0.4294,,,,,api-web.nhle.com score 2026-12-12 + BOS team feed [9 AM lock graded],2026-12-13T13:43Z
+2026020515,2026-12-12,MTL,CBJ,5,2,REG,0,0.4602,0.4387,,,,,api-web.nhle.com score 2026-12-12 + CBJ team feed [9 AM lock graded],2026-12-13T13:43Z
+2026020516,2026-12-12,PIT,TBL,2,1,SO,0,0.6441,0.695,,,,,api-web.nhle.com score 2026-12-12 + TBL team feed [9 AM lock graded],2026-12-13T13:43Z
+2026020517,2026-12-12,WPG,MIN,1,3,REG,1,0.708,0.7205,,,,,api-web.nhle.com score 2026-12-12 + MIN team feed [9 AM lock graded],2026-12-13T13:43Z
+2026020518,2026-12-12,ANA,BUF,2,3,OT,1,0.5741,0.5933,,,,,api-web.nhle.com score 2026-12-12 + BUF team feed [9 AM lock graded],2026-12-13T13:43Z
+2026020519,2026-12-12,VGK,TOR,3,4,OT,1,0.4328,0.4527,,,,,api-web.nhle.com score 2026-12-12 + TOR team feed [9 AM lock graded],2026-12-13T13:43Z
+2026020520,2026-12-12,EDM,OTT,1,0,OT,0,0.5869,0.5833,,,,,api-web.nhle.com score 2026-12-12 + OTT team feed [9 AM lock graded],2026-12-13T13:43Z
+2026020521,2026-12-12,FLA,DET,5,4,SO,0,0.4222,0.4336,,,,,api-web.nhle.com score 2026-12-12 + DET team feed [9 AM lock graded],2026-12-13T13:43Z
+2026020522,2026-12-12,UTA,CHI,7,1,REG,0,0.3149,0.3231,,,,,api-web.nhle.com score 2026-12-12 + CHI team feed [9 AM lock graded],2026-12-13T13:43Z
+2026020523,2026-12-12,STL,DAL,4,8,REG,1,0.6365,0.6201,,,,,api-web.nhle.com score 2026-12-12 + DAL team feed [9 AM lock graded],2026-12-13T13:43Z
+2026020524,2026-12-12,WSH,COL,2,0,REG,0,0.608,0.574,,,,,api-web.nhle.com score 2026-12-12 + COL team feed [9 AM lock graded],2026-12-13T13:43Z
+2026020525,2026-12-12,VAN,LAK,3,2,REG,0,0.6991,0.7203,,,,,api-web.nhle.com score 2026-12-12 + LAK team feed [9 AM lock graded],2026-12-13T13:43Z
+2026020526,2026-12-12,NSH,SEA,3,2,OT,0,0.4103,0.396,,,,,api-web.nhle.com score 2026-12-12 + SEA team feed [9 AM lock graded],2026-12-13T13:43Z
+2026020527,2026-12-13,BOS,CAR,1,4,REG,1,0.8025,0.8007,,,,,api-web.nhle.com score 2026-12-13 + CAR team feed [9 AM lock graded],2026-12-14T13:44Z
+2026020528,2026-12-13,CBJ,NYR,1,2,REG,1,0.6545,0.633,,,,,api-web.nhle.com score 2026-12-13 + NYR team feed [9 AM lock graded],2026-12-14T13:44Z
+2026020529,2026-12-13,ANA,TOR,4,3,REG,0,0.5772,0.5817,,,,,api-web.nhle.com score 2026-12-13 + TOR team feed [9 AM lock graded],2026-12-14T13:44Z
+2026020530,2026-12-13,TBL,STL,7,2,REG,0,0.4557,0.4451,,,,,api-web.nhle.com score 2026-12-13 + STL team feed [9 AM lock graded],2026-12-14T13:44Z
+2026020531,2026-12-14,BUF,OTT,4,3,OT,0,0.629,0.6273,,,,,api-web.nhle.com score 2026-12-14 + OTT team feed [9 AM lock graded],2026-12-15T13:43Z
+2026020532,2026-12-14,FLA,PHI,3,4,SO,1,0.4822,0.5055,,,,,api-web.nhle.com score 2026-12-14 + PHI team feed [9 AM lock graded],2026-12-15T13:43Z
+2026020533,2026-12-14,EDM,MTL,1,4,REG,1,0.5366,0.5573,,,,,api-web.nhle.com score 2026-12-14 + MTL team feed [9 AM lock graded],2026-12-15T13:43Z
+2026020534,2026-12-14,UTA,COL,3,2,OT,0,0.6072,0.6098,,,,,api-web.nhle.com score 2026-12-14 + COL team feed [9 AM lock graded],2026-12-15T13:43Z
+2026020535,2026-12-14,VAN,SJS,2,5,REG,1,0.6423,0.6539,,,,,api-web.nhle.com score 2026-12-14 + SJS team feed [9 AM lock graded],2026-12-15T13:43Z
+2026020536,2026-12-15,FLA,BOS,3,4,OT,1,0.5732,0.5948,,,,,api-web.nhle.com score 2026-12-15 + BOS team feed [9 AM lock graded],2026-12-16T13:43Z
+2026020537,2026-12-15,CGY,BUF,3,4,OT,1,0.606,0.6112,,,,,api-web.nhle.com score 2026-12-15 + BUF team feed [9 AM lock graded],2026-12-16T13:43Z
+2026020539,2026-12-15,NYR,NJD,3,2,REG,0,0.6735,0.7188,,,,,api-web.nhle.com score 2026-12-15 + NJD team feed [9 AM lock graded],2026-12-16T13:43Z
+2026020540,2026-12-15,TBL,PIT,2,6,REG,1,0.4555,0.3986,,,,,api-web.nhle.com score 2026-12-15 + PIT team feed [9 AM lock graded],2026-12-16T13:43Z
+2026020541,2026-12-15,CAR,CBJ,8,2,REG,0,0.2342,0.2348,,,,,api-web.nhle.com score 2026-12-15 + CBJ team feed [9 AM lock graded],2026-12-16T13:43Z
+2026020538,2026-12-15,LAK,DET,0,3,REG,1,0.4961,0.4886,,,,,api-web.nhle.com score 2026-12-15 + DET team feed [9 AM lock graded],2026-12-16T13:43Z
+2026020542,2026-12-15,WPG,STL,2,1,SO,0,0.5648,0.583,,,,,api-web.nhle.com score 2026-12-15 + STL team feed [9 AM lock graded],2026-12-16T13:43Z
+2026020543,2026-12-15,SEA,NSH,8,2,REG,0,0.664,0.6753,,,,,api-web.nhle.com score 2026-12-15 + NSH team feed [9 AM lock graded],2026-12-16T13:43Z
+2026020544,2026-12-15,TOR,MIN,2,3,OT,1,0.6819,0.6752,,,,,api-web.nhle.com score 2026-12-15 + MIN team feed [9 AM lock graded],2026-12-16T13:43Z
+2026020545,2026-12-15,NYI,UTA,3,2,OT,0,0.5755,0.5094,,,,,api-web.nhle.com score 2026-12-15 + UTA team feed [9 AM lock graded],2026-12-16T13:43Z
+2026020546,2026-12-15,WSH,DAL,3,1,REG,0,0.526,0.5007,,,,,api-web.nhle.com score 2026-12-15 + DAL team feed [9 AM lock graded],2026-12-16T13:43Z
