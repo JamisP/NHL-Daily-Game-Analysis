@@ -13,7 +13,8 @@ official result and against the FanDuel / DraftKings no-vig moneyline.
 | `models/market_track` | Head-to-head scoring of the locked forecasts against the market. Start with `METHODOLOGY.md`. |
 | `betting/v1`, `betting/v2` | Underdog screen and daily bet-plan tools (50/50 model/market blend, quarter Kelly), with graded plan logs and a post-mortem |
 | `odds/v1` | The Odds API connector (FanDuel, DraftKings) and saved odds pulls used for grading |
-| `dashboard_v8_8` | Self-contained HTML dashboard and the scripts that rebuild it daily |
+| `site` | The dashboard: a static page (`index.html`, built from `site/beta/`) that loads `data.json` when it opens |
+| `dashboard_v8_8` | The daily scripts that write the dashboard's `data.json` |
 | `analysis_*` | Factor research, holdout tests, month-one review, Stanley Cup simulation |
 | `NHL_Game_Intelligence_AI_Handoff.md` | Original project brief and design notes |
 
@@ -25,12 +26,29 @@ official result and against the FanDuel / DraftKings no-vig moneyline.
 5. After games, grade into the append-only `results_log_*.csv` and rerun `models/market_track/track.py`.
 
 ## Dashboard (Beta layout, Dec 2026)
-The published dashboard uses the Beta layout:
+The dashboard works like the NFL, NBA and MLB ones: a static page plus a data file.
+- `site/index.html` is the page. It holds no data: when it opens it loads `site/data.json`.
+- `site/beta/` holds the page sources; `python3 -I site/beta/build.py` rebuilds `site/index.html`. The page changes only when the layout does.
+- `dashboard_v8_8/dash_refresh.sh` is the daily refresh. It writes `data.json` only (slate, goalies, odds, results, graded records, bet plan, market tracker), so a refresh can never change the layout. Publish just `data.json` afterwards.
+
+Layout:
 - **Today:** each game's win chance with the three things pushing the model hardest, a scorecard of forecasts locked before puck drop against the FanDuel/DraftKings no-vig line, starting-goalie scenarios (confirmed starter vs team-average goaltending), and a test of which factors really help.
 - **Game page** (`#game-<id>`): a one-paragraph verdict and the top 3 reasons, the other side's case, then the detailed tabs.
 - **How the model works** (`#how-<tab>`): every accuracy, method and data tab from v1.0.
 
-The daily scripts keep editing the old-layout page. `dashboard_v8_8/apply_nhl_beta.py` then re-arranges a copy into the Beta layout without changing any data block (`dash_refresh.sh` does this and writes `index_beta.html`). The Beta CSS and script live in `dashboard_v8_8/beta/`; run `beta/make_apply.py` after editing them. The "why the model leans" split is approximate: home ice, rest and travel, and goalies are worked out from the model's own numbers, and team strength is what is left.
+The "why the model leans" split is approximate: home ice, rest and travel, and goalies are worked out from the model's own numbers, and team strength is what is left.
+
+Daily scripts in `dashboard_v8_8/` (each reads and writes `data.json`, never the page):
+
+| Script | What it updates |
+|---|---|
+| `refresh_slate.py` | slate, goalies, schedule, new official results, graded locked forecasts, warnings, odds, "team stats through" date |
+| `embed_betplan.py` | bet plan, v8.9 and v9.0 forecasts |
+| `add_market_track.py` | reruns `models/market_track/track.py` and copies its `summary.json` in |
+| `check_data.py` | checks the file is strict JSON and has what the page needs, before publishing |
+| `export_data.py` | one-time move from the old page with data built in |
+
+Until Dec 21 2026 the data was built into one HTML page that the daily scripts edited in place (`add_*.py`, `build_dash.py`, `apply_nhl_beta.py`); those scripts are in the git history.
 
 ## Integrity rules
 - Forecast and results logs are append-only; past predictions and frozen coefficients are never edited.

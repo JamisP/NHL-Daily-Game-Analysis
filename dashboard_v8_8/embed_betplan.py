@@ -1,6 +1,9 @@
-import sys, json, os, pandas as pd, numpy as np
-html,date,f89_csv=sys.argv[1:4]; B='/mnt/project-files/betting/v2/'
-s=open(html).read(); i=s.index('const d=')+len('const d='); d,e=json.JSONDecoder().raw_decode(s[i:])
+"""Adds the bet plan and the v8.9 / v9.0 forecasts to the dashboard's data file (data.json).
+Usage: python3 -I embed_betplan.py <data.json> <date> <v8.9 forecast csv>
+Sets d.betplan (betting/v2/plan_<date>.json and graded plan history), d.f89 and d.f90 (models/v9_0 forecast, if any)."""
+import sys, json, math, os, pandas as pd, numpy as np
+path,date,f89_csv=sys.argv[1:4]; B='/mnt/project-files/betting/v2/'
+d=json.load(open(path))
 pf=B+f'plan_{date}.json'; plan=json.load(open(pf)) if os.path.exists(pf) else None
 hist=[]
 if os.path.exists(B+'plan_graded.csv'):
@@ -11,5 +14,10 @@ d['f89']={'date':date,'games':{f"{r.away}-{r.home}":dict(p=float(r.F89_home),pt=
 d['betplan']=dict(plan=plan,history=hist)
 V='/mnt/project-files/models/v9_0/'; f90=next((V+x for x in [f'forecast_log_v9_0_{date}_r1300.csv',f'forecast_log_v9_0_{date}.csv'] if os.path.exists(V+x)),None)
 d['f90']={'date':date,'source':os.path.basename(f90) if f90 else None,'games':{f"{r.away}-{r.home}":float(r.F90_home) for r in pd.read_csv(f90).itertuples()} if f90 else {}}
-s=s[:i]+json.dumps(d,separators=(',',':')).replace('</','<\\/')+s[i+e:]
-open(html,'w').write(s); print('betplan picks',len(plan['picks']) if plan else None,'history',len(hist))
+def clean(x):
+    if isinstance(x,float) and not math.isfinite(x): return None
+    if isinstance(x,dict): return {k:clean(v) for k,v in x.items()}
+    if isinstance(x,list): return [clean(v) for v in x]
+    return x
+tmp=path+'.tmp'; json.dump(clean(d),open(tmp,'w'),separators=(',',':'),allow_nan=False); os.replace(tmp,path)
+print('betplan picks',len(plan['picks']) if plan else None,'history',len(hist))

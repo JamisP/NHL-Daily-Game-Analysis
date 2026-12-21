@@ -1,8 +1,3 @@
-import sys
-p=sys.argv[1]; s=open(p).read()
-CSS=".recwrap{margin:14px 0}.rechead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}.rectog{display:flex;gap:6px}.rectog button{font-size:12px;padding:6px 10px}.rectbl td,.rectbl th{padding:8px 10px}.rectbl td:nth-child(2){text-align:right}.recbig{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}.recpct{display:flex;align-items:center;gap:8px;justify-content:flex-end}.recpct .bar{width:70px}.recgroup td{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;text-align:left!important;padding-top:14px}.recsmall{font-size:11px;color:#f2cb8c}.reclast{font-variant-numeric:tabular-nums}"
-HTML='<section id="records" class="panel recwrap" aria-labelledby="recTitle"><div class="rechead"><div><h2 id="recTitle" style="margin:0">Standing records</h2><div class="muted" id="recSub"></div></div><div class="rectog" role="group" aria-label="Record type"><button id="recLive" class="active" aria-pressed="true">Live picks</button><button id="recBack" aria-pressed="false">Backtest</button></div></div><div class="scroll"><table class="rectbl"><thead><tr><th>Model</th><th>Record</th><th>Win %</th><th>Last 7 days</th><th>Last 30 days</th><th>Last 10</th><th>Brier</th></tr></thead><tbody id="recBody"></tbody></table></div><p class="muted" id="recNote" style="margin:8px 0 0"></p></section>'
-JS=r"""<script>
 (()=>{const NAMES={F89:'F v8.9 · + smoothed goal rate',F_team:'F · Team (v8.8)',F_starter:'F · With named starters',A:'A · Original',B:'B · Expected goals',C:'C · Team goalie-adjusted',D:'D · Fitted challenger',F:'F · Team (v8.8)'};
 const $=id=>document.getElementById(id);let mode='live';
 const pct=x=>(x*100).toFixed(1)+'%';
@@ -27,17 +22,3 @@ function render(){const body=$('recBody');if(!body)return;let html='',sub='',not
  body.innerHTML=html||'<tr><td colspan="7" class="muted">No graded forecasts yet.</td></tr>';$('recSub').textContent=sub;$('recNote').textContent=note;
  $('recLive').classList.toggle('active',mode==='live');$('recBack').classList.toggle('active',mode!=='live');$('recLive').setAttribute('aria-pressed',mode==='live');$('recBack').setAttribute('aria-pressed',mode!=='live')}
 $('recLive').onclick=()=>{mode='live';render()};$('recBack').onclick=()=>{mode='back';render()};render()})();
-</script>"""
-import re
-s=re.sub(r'<style id="recCss">.*?</style>','',s,flags=re.S)
-s=re.sub(r'<section id="records".*?</section>','',s,flags=re.S)
-s=re.sub(r'<script>\n\(\(\)=>\{const NAMES=.*?</script>','',s,flags=re.S)
-s=s.replace('</style><body>','</style><style id="recCss">'+CSS+'</style><body>',1)
-s=s.replace('<div id="kpis" class="grid"></div>','<div id="kpis" class="grid"></div>'+HTML,1)
-s=s.replace('</body></html>',JS+'</body></html>',1)
-open(p,'w').write(s); print('ok', s.count('id="records"'), s.count('const NAMES='))
-# Dec 13: also refresh the model-vs-market tracker and its panel (Jamis asked for ongoing tracking). Never blocks the records step.
-import subprocess
-for cmd in (['python3','-I','/mnt/project-files/models/market_track/track.py'],['python3','-I','/mnt/project-files/dashboard_v8_8/add_mtrack.py',p]):
-    r=subprocess.run(cmd,capture_output=True,text=True)
-    print('market tracker:' if cmd[2].endswith('/track.py') else 'market panel:', 'ok' if r.returncode==0 else 'FAILED '+r.stderr[-300:])
