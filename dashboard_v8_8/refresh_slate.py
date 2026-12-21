@@ -1,9 +1,19 @@
-import sys,json,re,datetime as dt
+"""Daily slate refresh: writes the dashboard's data file (data.json), never the page.
+Usage: python3 -I refresh_slate.py <data.json> <date> <odds_stamp|none> <v8.8 forecast csv> <slate json> <official results csv>
+Updates d.slate, d.schedule, d.stamp, d.last, d.stats_through, d.results (new official finals appended),
+d.new_audit (graded locked forecasts), d.warnings and, unless odds_stamp is none, d.odds. The previous slate is
+archived in d.archived_slates. Forecast and results logs are only read, never edited."""
+import sys,json,math,os,datetime as dt
 import pandas as pd, numpy as np
-html,date,stamp_odds,fc_csv,slate_json,off_csv=sys.argv[1:7]
-s=open(html).read()
-# --- d
-i=s.index('const d=')+len('const d='); d,end=json.JSONDecoder().raw_decode(s[i:]); dend=i+end
+path,date,stamp_odds,fc_csv,slate_json,off_csv=sys.argv[1:7]
+d=json.load(open(path))
+def clean(x):
+    if isinstance(x,float) and not math.isfinite(x): return None
+    if isinstance(x,dict): return {k:clean(v) for k,v in x.items()}
+    if isinstance(x,list): return [clean(v) for v in x]
+    return x
+def save():
+    tmp=path+'.tmp'; json.dump(clean(d),open(tmp,'w'),separators=(',',':'),allow_nan=False); os.replace(tmp,path)
 fc=pd.read_csv(fc_csv); sl={g['id']:g for g in json.load(open(slate_json))}
 names=pd.read_csv('/tmp/nhl_raw/go/2026.csv',usecols=['playerId','name']).drop_duplicates()
 gl=pd.read_csv('/tmp/nhl_hist/all_goalie.csv.gz'); gl['gsax']=gl.xGoals-gl.goals
@@ -25,7 +35,7 @@ for _,r in fc.iterrows():
 now=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 d['slate']=slate; d['schedule']={'date':date,'asof':now,'source':f'https://api-web.nhle.com/v1/score/{date}','goalieSource':f'https://www.dailyfaceoff.com/starting-goalies/{date}','games':games}
 d['stamp']=now; d['preferred_model']='F'
-STATS_TS=pd.read_csv('/tmp/nhl_hist/team_table.csv.gz',usecols=['date'],parse_dates=['date']).date.max(); STATS=STATS_TS.strftime('%b %-d'); d['last']=STATS_TS.strftime('%Y-%m-%d')
+STATS_TS=pd.read_csv('/tmp/nhl_hist/team_table.csv.gz',usecols=['date'],parse_dates=['date']).date.max(); STATS=STATS_TS.strftime('%b %-d'); d['last']=STATS_TS.strftime('%Y-%m-%d'); d['stats_through']=STATS
 # results: add newest official
 off=pd.read_csv(off_csv)
 have={r['id'] for r in d['results']}
@@ -37,18 +47,15 @@ for _,r in rl.iterrows():
     for m in ['F_team','F_starter','A','B','C','D']:
         if pd.isna(r[m]): continue
         p=float(r[m]); aud.append(dict(date=r.game_date_et,away=r.away,home=r.home,model=m,p=p,y=int(r.home_win),brier=(p-r.home_win)**2))
-import os
 if os.path.exists('/mnt/project-files/models/v8_9/results_log_v8_9.csv'):
     for _,r in pd.read_csv('/mnt/project-files/models/v8_9/results_log_v8_9.csv').iterrows():
         p=float(r.F89); aud.append(dict(date=r.game_date_et,away=r.away,home=r.home,model='F89',p=p,y=int(r.home_win),brier=(p-r.home_win)**2))
 d['new_audit']=aud
 d['warnings']=[f"Slate for {date}: Model F (v8.8, frozen coefficients) locked {pd.Timestamp(fc.forecast_timestamp_utc.iloc[0]).tz_convert('America/New_York').strftime('%-I:%M %p')} ET. A–D and player projections are unavailable for this slate (the v8.5 engine isn't in the project). Team stats run through {STATS} (MoneyPuck game logs); rest, back-to-backs and travel use official results through {pd.Timestamp(off.game_date_et.max()).strftime('%b %-d')}. Starters are Daily Faceoff reports, mostly unconfirmed."]
 if stamp_odds=='none': d['warnings'].append(f'Odds for {date} have not been pulled yet. The odds shown are from the previous pull and do not cover this slate.')
-s=s[:i]+json.dumps(d,separators=(',',':')).replace('</','<\\/')+s[dend:]
 # --- odds
 if stamp_odds=='none':
-    s=re.sub(r'team stats through [A-Z][a-z]{2} \d+','team stats through '+STATS,s)
-    open(html,'w').write(s); print('games',len(slate),'odds skipped','results',len(d['results'])); sys.exit()
+    save(); print('games',len(slate),'odds skipped','results',len(d['results'])); sys.exit()
 r=pd.read_csv(f'/mnt/project-files/odds/v1/output/nhl_odds_raw_{stamp_odds}.csv'); n=pd.read_csv(f'/mnt/project-files/odds/v1/output/nhl_odds_novig_{stamp_odds}.csv')
 BOOKS={'fanduel':'FanDuel','draftkings':'DraftKings','betmgm':'BetMGM','espnbet':'theScore Bet','ballybet':'Bally Bet','bovada':'Bovada','betrivers':'BetRivers','hardrockbet':'Hard Rock Bet','betonlineag':'BetOnline','lowvig':'LowVig'}
 order=lambda b:(0 if b=='fanduel' else 1 if b=='draftkings' else 2, BOOKS.get(b,b))
@@ -70,8 +77,5 @@ for (a,h),g in r.groupby(['away_abbr','home_abbr']):
             rows[b]=dict(over=int(o.iloc[0]) if len(o) else None,under=int(u.iloc[0]) if len(u) else None,over_nv=float(yn.iloc[0]) if len(yn) else None)
         G['shots'].append(dict(player=p,line=float(line),books=rows))
     odds['games'][f'{a}-{h}']=G
-j=s.index('{const O=')+len('{const O='); _,oend=json.JSONDecoder().raw_decode(s[j:])
-s=s[:j]+json.dumps(odds,separators=(',',':')).replace('<','\\u003c')+s[j+oend:]
-s=s.replace("Odds pulled ${stampET} (10 books)","Odds pulled ${stampET}")
-s=re.sub(r'team stats through [A-Z][a-z]{2} \d+','team stats through '+STATS,s)
-open(html,'w').write(s); print('games',len(slate),'odds games',len(odds['games']),'results',len(d['results']))
+d['odds']=odds
+save(); print('games',len(slate),'odds games',len(odds['games']),'results',len(d['results']))

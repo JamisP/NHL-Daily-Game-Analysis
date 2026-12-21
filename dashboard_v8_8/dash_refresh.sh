@@ -1,35 +1,29 @@
 #!/bin/bash
-# Rebuild the dashboard page for a date. Usage:
+# Daily dashboard refresh. Writes the data file only; the page never changes here. Usage:
 #   bash dash_refresh.sh <date> <odds_stamp|none> <v8.8 forecast csv> <slate json> <official csv> <v8.9 forecast csv> "<extra warning 1>" ["<extra warning 2>"]
-# Then publish /home/user/nhl_dash/index_beta.html as the artifact's index.html (Beta layout).
-# index.html stays the old-layout working copy that refresh_slate.py and the add_*.py scripts edit; never feed them the Beta page.
-# Keeps copies in dashboard_v8_8/NHL_Game_Intelligence_v8_8.html and NHL_Game_Intelligence_Beta.html.
+# Then publish /home/user/nhl_dash/data.json as the artifact's data.json (publish_files, patch mode, send only data.json).
+# The page (index.html) is static and loads data.json when it opens. It is built from site/beta/ (python3 -I site/beta/build.py)
+# and is republished only when the layout changes.
+# Keeps a copy in dashboard_v8_8/data.json. The first run starts from that copy, or from the old page with data built in.
 set -e
-D=/mnt/project-files/dashboard_v8_8; H=/home/user/nhl_dash/index.html
+D=/mnt/project-files/dashboard_v8_8; W=/home/user/nhl_dash; J=$W/data.json
 DATE=$1; ODDS=$2; F8=$3; SL=$4; OFF=$5; F9=$6; shift 6
-cp $H /tmp/index_pre_$(date -u +%m%d%H%M).html
+mkdir -p $W
+if [ ! -f $J ]; then
+  if [ -f $D/data.json ]; then cp $D/data.json $J
+  elif [ -f $W/index.html ]; then python3 -I $D/export_data.py $W/index.html $J
+  else echo "No data.json in $W or $D, and no old page to export it from"; exit 1; fi
+fi
+cp $J /tmp/data_pre_$(date -u +%m%d%H%M).json
 cd /tmp
-python3 -I $D/refresh_slate.py $H $DATE $ODDS $F8 $SL $OFF | tail -1
-python3 -I - "$H" "$@" <<'EOF'
-import json,sys
-H=sys.argv[1];s=open(H).read();i=s.index('const d=')+8;d,e=json.JSONDecoder().raw_decode(s[i:])
+python3 -I $D/refresh_slate.py $J $DATE $ODDS $F8 $SL $OFF | tail -1
+python3 -I - "$J" "$@" <<'EOF'
+import json,os,sys
+J=sys.argv[1];d=json.load(open(J))
 d['warnings']+= [w for w in sys.argv[2:] if w]
-s=s[:i]+json.dumps(d,separators=(',',':')).replace('</','<\\/')+s[i+e:];open(H,'w').write(s)
+json.dump(d,open(J+'.tmp','w'),separators=(',',':'),allow_nan=False);os.replace(J+'.tmp',J)
 EOF
-python3 -I $D/embed_betplan.py $H $DATE $F9 | tail -1
-python3 -I $D/add_records.py $H | tail -3
-python3 -I $D/add_betplan.py $H | tail -1
-python3 -I $D/add_cleanup.py $H | grep -v already || true
-python3 -I -c "
-import re;s=open('$H').read()
-for k,m in enumerate(re.findall(r'<script[^>]*>(.*?)</script>',s,re.S)): open(f'/tmp/chk{k}.js','w').write(m)"
-for f in /tmp/chk[0-9].js; do node --check $f || { echo "JS CHECK FAILED $f"; exit 1; }; done
-cp $H $D/NHL_Game_Intelligence_v8_8.html
-# Beta layout (Today, game verdicts, How the model works): same data blocks, re-arranged page
-HB=${H%.html}_beta.html
-python3 -I $D/apply_nhl_beta.py $H $HB | tail -1
-python3 -I -c "
-import re;s=open('$HB').read()
-for k,m in enumerate(re.findall(r'<script[^>]*>(.*?)</script>',s,re.S)): open(f'/tmp/chkb{k}.js','w').write(m)"
-for f in /tmp/chkb[0-9].js; do node --check $f || { echo "BETA JS CHECK FAILED $f"; exit 1; }; done
-cp $HB $D/NHL_Game_Intelligence_Beta.html; echo "dashboard ready: publish $HB as index.html"
+python3 -I $D/embed_betplan.py $J $DATE $F9 | tail -1
+python3 -I $D/add_market_track.py $J | tail -2
+python3 -I $D/check_data.py $J
+cp $J $D/data.json; echo "data ready: publish $J as data.json (send only data.json)"

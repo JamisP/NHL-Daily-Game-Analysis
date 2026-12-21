@@ -1,4 +1,3 @@
-
 (()=>{const $=id=>document.getElementById(id);const B=d.betplan||{},P=B.plan,H=B.history||[];if(!$('betplan'))return;
 const am=x=>x>0?'+'+x:''+x,pc=x=>x==null?'—':(x*100).toFixed(1)+'%',money=x=>(x<0?'-$':'$')+Math.abs(x).toFixed(2);
 const BK={fanduel:'FanDuel',draftkings:'DraftKings'};
