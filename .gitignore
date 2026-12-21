@@ -7,3 +7,6 @@ Hockey Data/
 moneypuck_2026-27/
 uploads/
 models/v8_8/dailyfaceoff_*.html
+
+# standalone refresh working data (downloads, scratch files)
+data/

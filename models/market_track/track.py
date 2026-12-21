@@ -7,9 +7,16 @@ Inputs (all read-only):
 Market probability for a game = average no-vig home-win probability of FanDuel and DraftKings (h2h, which includes OT/SO)
 from the latest pull retrieved before the game's start. Also kept: all-books average, and best FD/DK price for each side.
 Outputs: games.csv (one row per model x game), summary.json (what the dashboard shows)."""
+import os as _os
+def _repo():
+    d = _os.path.dirname(_os.path.abspath(__file__))
+    while not (_os.path.isdir(_os.path.join(d, 'models')) and (_os.path.isdir(_os.path.join(d, 'site')) or _os.path.isdir(_os.path.join(d, 'dashboard_v8_8')))) and _os.path.dirname(d) != d: d = _os.path.dirname(d)
+    return d
+_R = _os.environ.get('NHL_REPO', _repo()) + '/'  # repo root (was /mnt/project-files/)
+_W = _os.environ.get('NHL_WORK', '/tmp' if _R.startswith('/mnt/project-files') else _os.path.join(_R, 'data', 'work')) + '/'  # working data (/tmp/ in the Claude workspace)
 import glob, os, json, re
 import numpy as np, pandas as pd
-P = '/mnt/project-files/'; M = P + 'models/'; OUT = os.path.dirname(os.path.abspath(__file__))
+P = _R+''; M = P + 'models/'; OUT = os.path.dirname(os.path.abspath(__file__))
 rng = np.random.default_rng(20261213)
 
 # ---------- market per game

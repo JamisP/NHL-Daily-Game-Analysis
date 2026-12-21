@@ -6,9 +6,16 @@ Usage:
   python -I daily_steps.py grade <yday> <official csv>
   python -I daily_steps.py slate <today> <dailyfaceoff html> <read_utc e.g. 2026-12-11T13:43Z> <out slate json>
 Never edits existing files except appending to results logs (skips game_ids already graded)."""
+import os as _os
+def _repo():
+    d = _os.path.dirname(_os.path.abspath(__file__))
+    while not (_os.path.isdir(_os.path.join(d, 'models')) and (_os.path.isdir(_os.path.join(d, 'site')) or _os.path.isdir(_os.path.join(d, 'dashboard_v8_8')))) and _os.path.dirname(d) != d: d = _os.path.dirname(d)
+    return d
+_R = _os.environ.get('NHL_REPO', _repo()) + '/'  # repo root (was /mnt/project-files/)
+_W = _os.environ.get('NHL_WORK', '/tmp' if _R.startswith('/mnt/project-files') else _os.path.join(_R, 'data', 'work')) + '/'  # working data (/tmp/ in the Claude workspace)
 import sys, json, csv, re, os
 import pandas as pd
-P = '/mnt/project-files/'
+P = _R+''
 cmd = sys.argv[1]
 AB = {'Anaheim Ducks':'ANA','Boston Bruins':'BOS','Buffalo Sabres':'BUF','Calgary Flames':'CGY','Carolina Hurricanes':'CAR',
  'Chicago Blackhawks':'CHI','Colorado Avalanche':'COL','Columbus Blue Jackets':'CBJ','Dallas Stars':'DAL','Detroit Red Wings':'DET',
@@ -22,16 +29,16 @@ tag = lambda d: d[5:7] + d[8:10]
 if cmd == 'results':
     day, prev, out = sys.argv[2:5]
     assert not os.path.exists(out), 'refusing to overwrite ' + out
-    ts = open('/tmp/nhlapi/ts.txt').read().strip()
+    ts = open(_W+'nhlapi/ts.txt').read().strip()
     rows = list(csv.DictReader(open(prev))); have = {r['game_id'] for r in rows}; new = []
     for r in rows:  # recheck earlier pending games is reported, not edited, here
         if 'pending' in r['verification']: print('still pending:', r['game_id'])
-    for g in json.load(open(f'/tmp/nhlapi/score_{tag(day)}.json'))['games']:
+    for g in json.load(open(_W+f'nhlapi/score_{tag(day)}.json'))['games']:
         gid = str(g['id']); h = g['homeTeam']['abbrev']; a = g['awayTeam']['abbrev']
         if gid in have: continue
         if g['gameState'] not in ('OFF', 'FINAL'):
             print('not final, skipped:', gid, a, h, g['gameState']); continue
-        f = {str(x['id']): x for x in json.load(open(f'/tmp/nhlapi/cs_{h}.json'))['games']}.get(gid)
+        f = {str(x['id']): x for x in json.load(open(_W+f'nhlapi/cs_{h}.json'))['games']}.get(gid)
         ok = bool(f) and f['gameState'] in ('OFF', 'FINAL') and f['homeTeam']['score'] == g['homeTeam']['score'] and f['awayTeam']['score'] == g['awayTeam']['score']
         hs, as_ = g['homeTeam']['score'], g['awayTeam']['score']
         new.append(dict(game_id=gid, game_date_et=day, away=a, home=h, away_score=as_, home_score=hs,
@@ -44,7 +51,7 @@ if cmd == 'results':
 
 elif cmd == 'grade':
     day, offf = sys.argv[2:4]
-    ts = open('/tmp/nhlapi/ts.txt').read().strip()
+    ts = open(_W+'nhlapi/ts.txt').read().strip()
     off = pd.read_csv(offf); off = off[(off.game_date_et == day) & (off.verification == 'two official sources')].set_index('game_id')
     fc8 = P + f'models/v8_8/forecast_log_v8_8_{day}.csv'; f = pd.read_csv(fc8).set_index('game_id')
     rl = P + 'models/v8_8/results_log_v8_8.csv'; done = set(pd.read_csv(rl).game_id); rows = []
@@ -75,12 +82,12 @@ elif cmd == 'slate':
         G[AB[g['awayTeamName']]] = (g['awayGoalieName'], g['awayNewsStrengthName'] or 'Unconfirmed')
         G[AB[g['homeTeamName']]] = (g['homeGoalieName'], g['homeNewsStrengthName'] or 'Unconfirmed')
     sl = []
-    for g in json.load(open(f'/tmp/nhlapi/score_{tag(day)}.json'))['games']:
+    for g in json.load(open(_W+f'nhlapi/score_{tag(day)}.json'))['games']:
         a = g['awayTeam']['abbrev']; h = g['homeTeam']['abbrev']
         ag = G.get(a, ('', 'Unavailable')); hg = G.get(h, ('', 'Unavailable'))
         sl.append(dict(id=str(g['id']), away=a, home=h, start_utc=g['startTimeUTC'], away_goalie=ag[0], away_status=ag[1],
                        home_goalie=hg[0], home_status=hg[1], goalie_read_utc=read_utc))
     json.dump(sl, open(out, 'w'), indent=0)
-    n = set(pd.read_csv('/tmp/nhl_raw/go/2026.csv', usecols=['name']).name) | {'Leevi Merilainen'}
+    n = set(pd.read_csv(_W+'nhl_raw/go/2026.csv', usecols=['name']).name) | {'Leevi Merilainen'}
     conf = sum(v[1] == 'Confirmed' for v in G.values())
     print('games', len(sl), 'confirmed', conf, 'of', len(G), '| goalies without stats history:', [v[0] for v in G.values() if v[0] not in n])

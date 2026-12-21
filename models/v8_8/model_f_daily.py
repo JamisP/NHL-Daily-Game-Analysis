@@ -1,12 +1,19 @@
 """Apply the FROZEN v8.8 Model F (coefficients from model_f_registry.json, no refit) to a new slate."""
+import os as _os
+def _repo():
+    d = _os.path.dirname(_os.path.abspath(__file__))
+    while not (_os.path.isdir(_os.path.join(d, 'models')) and (_os.path.isdir(_os.path.join(d, 'site')) or _os.path.isdir(_os.path.join(d, 'dashboard_v8_8')))) and _os.path.dirname(d) != d: d = _os.path.dirname(d)
+    return d
+_R = _os.environ.get('NHL_REPO', _repo()) + '/'  # repo root (was /mnt/project-files/)
+_W = _os.environ.get('NHL_WORK', '/tmp' if _R.startswith('/mnt/project-files') else _os.path.join(_R, 'data', 'work')) + '/'  # working data (/tmp/ in the Claude workspace)
 import sys, json, ast, re, math, datetime as dt
 import pandas as pd, numpy as np
 cities_src, official_csv, registry, slate_json, out_csv, today_s = sys.argv[1:7]
 CITIES=ast.literal_eval(re.search(r"CITIES=(\{.*?\})\n",open(cities_src).read()).group(1))
 R=json.load(open(registry)); models=R['models']
-T=pd.read_csv('/tmp/nhl_hist/team_table.csv.gz',parse_dates=['date'])
-gl=pd.read_csv('/tmp/nhl_hist/all_goalie.csv.gz'); gl['gsax']=gl.xGoals-gl.goals
-names=pd.read_csv('/tmp/nhl_raw/go/2026.csv',usecols=['playerId','name','playerTeam']).drop_duplicates()
+T=pd.read_csv(_W+'nhl_hist/team_table.csv.gz',parse_dates=['date'])
+gl=pd.read_csv(_W+'nhl_hist/all_goalie.csv.gz'); gl['gsax']=gl.xGoals-gl.goals
+names=pd.read_csv(_W+'nhl_raw/go/2026.csv',usecols=['playerId','name','playerTeam']).drop_duplicates()
 ALIAS={'Leevi Merilainen':'Leevi Merilinen'}
 off=pd.read_csv(official_csv,parse_dates=['game_date_et']); today=pd.Timestamp(today_s)
 slate=json.load(open(slate_json))
