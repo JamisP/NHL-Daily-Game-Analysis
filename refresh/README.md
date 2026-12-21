@@ -31,3 +31,15 @@ Working data (about 150 MB of MoneyPuck files) goes in `data/work/` (git-ignored
 
 ## One-time setup
 The repo's logs stop on Dec 16, 2026; the live copies are in Claude's NHL project storage. Copy these into the repo once before switching over: `models/v8_8`, `models/v8_9` and `models/v9_0` forecast and results logs and slates, `analysis_2026-11-30/nhl_official_results_*`, `betting/v2/plan_*.json`, `plan_log.csv` and `plan_graded.csv`, `odds/v1/output/`, `models/market_track/`, and `dashboard_v8_8/data.json`.
+
+## Running it on GitHub Actions
+`.github/workflows/refresh.yml` runs the refresh on GitHub's servers on a schedule (Eastern time), commits the new data files and forecasts back to `main`, and then `pages.yml` republishes the dashboard.
+
+Setup, once (Settings tab of this repo):
+1. **Actions > General > Workflow permissions:** choose "Read and write permissions" so the workflow can commit results.
+2. **Pages:** set Source to "GitHub Actions". Then under **Secrets and variables > Actions > Variables**, add `PAGES_ENABLED` = `true`. The dashboard is then live at `https://jamisp.github.io/<repo name>/` and updates after every run.
+3. Copy in the one-time setup files listed above, then test with **Actions > (this workflow) > Run workflow**.
+4. When the test run looks right, add the variable `REFRESH_ENABLED` = `true` to turn the schedule on, and turn off the matching Claude scheduled task so the two don't both run.
+
+Delete `REFRESH_ENABLED` (or set it to anything else) to pause the schedule. GitHub can start scheduled runs a few minutes late at busy times.
+For the odds step, add your The Odds API key as a **secret** named `ODDS_API_KEY` (Secrets and variables > Actions > Secrets). The workflow checks that the key never lands in a committed file.
