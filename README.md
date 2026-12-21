@@ -24,6 +24,14 @@ official result and against the FanDuel / DraftKings no-vig moneyline.
 4. Pull odds once around midday ET.
 5. After games, grade into the append-only `results_log_*.csv` and rerun `models/market_track/track.py`.
 
+## Dashboard (Beta layout, Dec 2026)
+The published dashboard uses the Beta layout:
+- **Today:** each game's win chance with the three things pushing the model hardest, a scorecard of forecasts locked before puck drop against the FanDuel/DraftKings no-vig line, starting-goalie scenarios (confirmed starter vs team-average goaltending), and a test of which factors really help.
+- **Game page** (`#game-<id>`): a one-paragraph verdict and the top 3 reasons, the other side's case, then the detailed tabs.
+- **How the model works** (`#how-<tab>`): every accuracy, method and data tab from v1.0.
+
+The daily scripts keep editing the old-layout page. `dashboard_v8_8/apply_nhl_beta.py` then re-arranges a copy into the Beta layout without changing any data block (`dash_refresh.sh` does this and writes `index_beta.html`). The Beta CSS and script live in `dashboard_v8_8/beta/`; run `beta/make_apply.py` after editing them. The "why the model leans" split is approximate: home ice, rest and travel, and goalies are worked out from the model's own numbers, and team strength is what is left.
+
 ## Integrity rules
 - Forecast and results logs are append-only; past predictions and frozen coefficients are never edited.
 - Every graded forecast was locked before puck drop, and the tracker checks each graded number against its lock file.
