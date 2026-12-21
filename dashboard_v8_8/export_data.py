@@ -5,6 +5,13 @@ Works on the old-layout working copy and on the Beta page with data built in. Ta
 and the market tracker summary as d.market_track: models/market_track/summary.json when it exists, otherwise
 the numbers read back from the page's own "Models vs the sportsbook market" table (as displayed, so rounded).
 Nothing else changes: every value in the data object is copied as is, except NaN, which becomes null."""
+import os as _os
+def _repo():
+    d = _os.path.dirname(_os.path.abspath(__file__))
+    while not (_os.path.isdir(_os.path.join(d, 'models')) and (_os.path.isdir(_os.path.join(d, 'site')) or _os.path.isdir(_os.path.join(d, 'dashboard_v8_8')))) and _os.path.dirname(d) != d: d = _os.path.dirname(d)
+    return d
+_R = _os.environ.get('NHL_REPO', _repo()) + '/'  # repo root (was /mnt/project-files/)
+_W = _os.environ.get('NHL_WORK', '/tmp' if _R.startswith('/mnt/project-files') else _os.path.join(_R, 'data', 'work')) + '/'  # working data (/tmp/ in the Claude workspace)
 import html as H
 import json
 import math
@@ -13,7 +20,7 @@ import re
 import sys
 
 src, out = sys.argv[1:3]
-summary = sys.argv[3] if len(sys.argv) > 3 else '/mnt/project-files/models/market_track/summary.json'
+summary = sys.argv[3] if len(sys.argv) > 3 else _R+'models/market_track/summary.json'
 s = open(src, encoding='utf-8').read()
 i = s.index('const d=') + len('const d=')
 d, _ = json.JSONDecoder().raw_decode(s[i:])

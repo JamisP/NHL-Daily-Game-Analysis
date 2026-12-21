@@ -8,6 +8,13 @@ Goalie rule (Dec 16, Jamis chose it after the month-one review): a game uses F89
 Daily Faceoff lists BOTH starters as Confirmed in the forecast file passed in; otherwise it uses F89_no_starter_home (goalie term neutral).
 Pass the 1 PM _r1300 file when it exists so later confirmations count. --goalie-rule always restores the old behaviour.
 Writes plan_<date>.json and appends rows to plan_log.csv (status 'plan')."""
+import os as _os
+def _repo():
+    d = _os.path.dirname(_os.path.abspath(__file__))
+    while not (_os.path.isdir(_os.path.join(d, 'models')) and (_os.path.isdir(_os.path.join(d, 'site')) or _os.path.isdir(_os.path.join(d, 'dashboard_v8_8')))) and _os.path.dirname(d) != d: d = _os.path.dirname(d)
+    return d
+_R = _os.environ.get('NHL_REPO', _repo()) + '/'  # repo root (was /mnt/project-files/)
+_W = _os.environ.get('NHL_WORK', '/tmp' if _R.startswith('/mnt/project-files') else _os.path.join(_R, 'data', 'work')) + '/'  # working data (/tmp/ in the Claude workspace)
 import sys, json, os, argparse, datetime as dt
 import numpy as np, pandas as pd
 ap=argparse.ArgumentParser(); ap.add_argument('date'); ap.add_argument('forecast'); ap.add_argument('odds')
@@ -17,7 +24,7 @@ ap.add_argument('--max-bet',type=float,default=15); ap.add_argument('--min-edge'
 ap.add_argument('--goalie-rule',choices=['confirmed','always'],default='confirmed')  # Dec 16: Jamis chose 'confirmed'
 ap.add_argument('--weight',type=float,default=.5); ap.add_argument('--no-log',action='store_true')
 a=ap.parse_args(); HERE=os.path.dirname(os.path.abspath(__file__))
-PM=json.load(open('/mnt/project-files/models/v8_9/puckline_map.json'))
+PM=json.load(open(_R+'models/v8_9/puckline_map.json'))
 fc=pd.read_csv(a.forecast,dtype={'game_id':str}); now=dt.datetime.now(dt.timezone.utc)
 books=a.books.split(',')
 dec=lambda am: 1+am/100 if am>0 else 1+100/abs(am)

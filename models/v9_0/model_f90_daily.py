@@ -1,13 +1,23 @@
 """Apply FROZEN v9.0 (model_f90_registry.json) on top of a v8.9 forecast log. Reads only; writes a new file.
 Usage: python -I model_f90_daily.py <forecast_log_v8_9_DATE[_r1300].csv> <official results csv (games before DATE)> <out forecast_log_v9_0_...csv> [cache_dir]
 Downloads (public): moneypuck seasonSummary skaters 2024/2025/2026 and api-web.nhle.com boxscore of each team's previous game."""
+import os as _os
+def _repo():
+    d = _os.path.dirname(_os.path.abspath(__file__))
+    while not (_os.path.isdir(_os.path.join(d, 'models')) and (_os.path.isdir(_os.path.join(d, 'site')) or _os.path.isdir(_os.path.join(d, 'dashboard_v8_8')))) and _os.path.dirname(d) != d: d = _os.path.dirname(d)
+    return d
+_R = _os.environ.get('NHL_REPO', _repo()) + '/'  # repo root (was /mnt/project-files/)
+_W = _os.environ.get('NHL_WORK', '/tmp' if _R.startswith('/mnt/project-files') else _os.path.join(_R, 'data', 'work')) + '/'  # working data (/tmp/ in the Claude workspace)
 import sys, os, json, math, subprocess, datetime as dt, pandas as pd, numpy as np
-f89, official, out = sys.argv[1:4]; cache = sys.argv[4] if len(sys.argv) > 4 else '/tmp/v90cache'
+f89, official, out = sys.argv[1:4]; cache = sys.argv[4] if len(sys.argv) > 4 else _W+'v90cache'
 os.makedirs(cache, exist_ok=True); assert not os.path.exists(out), 'refusing to overwrite ' + out
 R = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'model_f90_registry.json')))
 def get(url, fn, fresh=False):
     p = os.path.join(cache, fn)
-    if fresh or not os.path.exists(p): subprocess.run(['curl', '-sSf', '-o', p, url], check=True)
+    if fresh or not os.path.exists(p):
+        import urllib.request
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=120) as r: b = r.read()
+        open(p, 'wb').write(b)
     return p
 # player ratings
 W = dict(zip([2026, 2025, 2024], R['lineup_rating']['weights'])); K = R['lineup_rating']['shrink_games']

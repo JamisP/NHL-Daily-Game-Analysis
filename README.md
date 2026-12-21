@@ -19,6 +19,8 @@ official result and against the FanDuel / DraftKings no-vig moneyline.
 | `NHL_Game_Intelligence_AI_Handoff.md` | Original project brief and design notes |
 
 ## How a day runs
+Everything below now runs without Claude: `python refresh/run_daily.py morning`, `odds` and `goalies` (see [refresh/README.md](refresh/README.md)).
+
 1. Pull team and goalie game logs from MoneyPuck and the official schedule/results from `api-web.nhle.com`.
 2. Read projected and confirmed starting goalies.
 3. Lock forecasts (UTC timestamp) in `models/*/forecast_log_*.csv`.
@@ -66,8 +68,7 @@ Raw source data is not redistributed here. To rebuild:
 - Daily Faceoff starting-goalie pages, read on the day.
 - An Odds API key, set as the `ODDS_API_KEY` environment variable (never commit it).
 
-Scripts use absolute paths from the original working environment (`/mnt/project-files`, `/tmp/...`);
-adjust them to your checkout.
+The daily scripts find the repo themselves and keep working data in `data/work/` (set `NHL_REPO` / `NHL_WORK` to change). Older research scripts in `analysis_*` still use the original `/mnt/project-files` and `/tmp` paths.
 
 ## Disclaimer
 Research and record-keeping only. Not betting advice.
