@@ -1,0 +1,86 @@
+# NHL daily refresh without Claude (replaces the "NHL 9 AM refresh", "Daily NHL odds pull" and "NHL 1 PM goalie refresh" tasks).
+#  8:43 AM ET  morning: grade last night, MoneyPuck stats, goalies, lock today's forecasts, site/data.json
+#  12:13 PM ET odds:    The Odds API pull (needs the ODDS_API_KEY secret) and betting plan
+#  12:50 PM ET goalies: re-read starting goalies, _r1300 revision forecasts, site/data.json
+# Scheduled runs only happen when the repository variable REFRESH_ENABLED is "true". "Run workflow" always works.
+name: NHL daily refresh
+on:
+  schedule:
+    - cron: '43 8 * * *'
+      timezone: 'America/New_York'
+    - cron: '13 12 * * *'
+      timezone: 'America/New_York'
+    - cron: '50 12 * * *'
+      timezone: 'America/New_York'
+  workflow_dispatch:
+    inputs:
+      step:
+        description: 'Which step to run'
+        type: choice
+        options: [morning, odds, goalies, stats]
+        default: morning
+      date:
+        description: 'Date YYYY-MM-DD (blank = today, Eastern)'
+        required: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || vars.REFRESH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Pick the step
+        id: pick
+        run: |
+          case "${{ github.event.schedule }}" in
+            "43 8 * * *") s=morning ;;
+            "13 12 * * *") s=odds ;;
+            "50 12 * * *") s=goalies ;;
+            *) s="${{ inputs.step }}" ;;
+          esac
+          if [ -z "$s" ]; then  # scheduled run with an unexpected schedule string: go by the Eastern clock
+            hm=$(TZ=America/New_York date +%H%M)
+            if [ "$hm" -lt 1100 ]; then s=morning; elif [ "$hm" -lt 1240 ]; then s=odds; else s=goalies; fi
+          fi
+          echo "step=$s" >> "$GITHUB_OUTPUT"
+      - name: Restore MoneyPuck data
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: nhl-data-${{ github.run_id }}
+          restore-keys: nhl-data-
+      - name: Refresh
+        run: python refresh/run_daily.py ${{ steps.pick.outputs.step }} ${{ inputs.date && format('--date {0}', inputs.date) || '' }}
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      - name: Check no key leaked into files
+        if: steps.pick.outputs.step == 'odds'
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          if [ -n "$ODDS_API_KEY" ] && git grep -q -F "$ODDS_API_KEY" -- . ; then echo "API key found in a tracked file; not committing"; exit 1; fi
+          if [ -n "$ODDS_API_KEY" ] && grep -rqF "$ODDS_API_KEY" odds/v1/output; then echo "API key found in output; not committing"; exit 1; fi
+      - name: Save results to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -m "NHL ${{ steps.pick.outputs.step }} ${{ inputs.date || 'today' }} (GitHub Actions)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1
+  publish:
+    needs: refresh
+    uses: ./.github/workflows/pages.yml
